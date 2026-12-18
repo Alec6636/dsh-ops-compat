@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-ops-compat",
+    "description": "Community-compatible fork of dsh-ops for DSH 0.2.2 through 0.3.0: optional Bash and native Rust file tools for token efficiency. PowerShell remains host-managed",
+    "detail": "docs/plugin-detail.en.md"
+  }
+}

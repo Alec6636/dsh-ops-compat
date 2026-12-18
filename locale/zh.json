@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-ops-compat",
+    "description": "dsh-ops 社群兼容版：支持 DSH 0.2.2 至 0.3.0，提供可选 Bash 和原生 Rust 文件工具以提高 token 效率；PowerShell 继续由宿主管理",
+    "detail": "docs/plugin-detail.zh.md"
+  }
+}
