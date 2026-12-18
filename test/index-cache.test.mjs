@@ -106,7 +106,7 @@ await test('a symlinked cache path is refused and nothing is sent', () => {
   }
 })
 
-await test('a symlinked dsh-ops directory is refused', () => {
+await test('a symlinked dsh-ops-compat directory is refused', () => {
   const root = home('symlink-parent')
   const outside = home('symlink-parent-target')
   try {

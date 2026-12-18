@@ -27,7 +27,7 @@ function maybeReclaim(root: string, identity: string): void {
   const key=root+'|'+identity,now=Date.now()
   if(now-(swept.get(key)??0)<60_000)return
   swept.set(key,now)
-  try{reclaimBashGenerations(root,identity)}catch(error){console.error('dsh-ops: cache cleanup failed: '+errorMessage(error))}
+  try{reclaimBashGenerations(root,identity)}catch(error){console.error('dsh-ops-compat: cache cleanup failed: '+errorMessage(error))}
 }
 
 /** The directory confined Windows Bash generations live in. */
@@ -52,7 +52,7 @@ export function restrictedRemedy(file: string, source: string | undefined, why: 
   return `EXECUTOR_UNAVAILABLE: ops_bash cannot run the ${label}${file} in restricted modes (read-only / workspace-write): ${why} `
     +'By design, restricted modes run only the pinned MSYS whose DSH IPC compatibility proxies were verified; this is not a user authorization denial. '
     +'A custom bashPath or system Git for Windows works only in danger-full-access. '
-    +'Next steps: remove bashPath (and allowSystemShellFallback) so the bundled or provisioned pinned bash is used (`dsh-ops provision-shells --bash` if it is missing), '
+    +'Next steps: remove bashPath (and allowSystemShellFallback) so the bundled or provisioned pinned bash is used (`dsh-ops-compat provision-shells --bash` if it is missing), '
     +'or ask the user to switch the session to danger-full-access. Approvals never repair an incompatible confined runtime; do not bypass confinement.'
 }
 /** Whether restricted modes can run this bash, without copying or building anything. */
@@ -66,7 +66,7 @@ export function restrictedCompatibility(file: string, {platform=process.platform
   if(!fs.existsSync(dll))return {compatible:false,reason:`it has no usr/bin/msys-2.0.dll beside it (${dll}), which is not the supported MSYS payload layout.`}
   let receipt: Receipt
   try { receipt=JSON.parse(fs.readFileSync(path.join(proxies,'provenance.json'),'utf8')) as Receipt }
-  catch { return {compatible:false,reason:'this dsh-ops installation carries no Bash IPC compatibility receipt (runtime/win32-x64/bash-ipc/provenance.json).'} }
+  catch { return {compatible:false,reason:'this dsh-ops-compat installation carries no Bash IPC compatibility receipt (runtime/win32-x64/bash-ipc/provenance.json).'} }
   const msysSha256=hash(fs.readFileSync(dll))
   if(receipt.platform==='win32-x64' && receipt.msysSha256===msysSha256)return {compatible:true,reason:'its msys-2.0.dll matches the pinned MSYS build',msysSha256,expectedSha256:receipt.msysSha256}
   return {compatible:false,msysSha256,expectedSha256:receipt.msysSha256,
@@ -217,7 +217,7 @@ export function quarantineGeneration(target: string, {rename}: { rename?: (from:
   const quarantine=`${target}.bad-${Date.now().toString(36)}`
   renameWithRetry(target,quarantine,{rename})
   // Quarantines are retained: rename success never proves an old runtime is unused.
-  console.error(`dsh-ops: quarantined an unverifiable bash runtime generation at ${quarantine}; staging a fresh one. Delete it once no confined shell is running.`)
+  console.error(`dsh-ops-compat: quarantined an unverifiable bash runtime generation at ${quarantine}; staging a fresh one. Delete it once no confined shell is running.`)
   return quarantine
 }
 
@@ -363,7 +363,7 @@ export function reclaimBashGenerations(root: string, current: string, {
       remove(retired)
       result.removed.push(entry.name)
       result.bytes+=usage.bytes
-      log(`dsh-ops: reclaimed an older bash runtime generation: ${entry.name} (${(usage.bytes/1048576).toFixed(0)} MB)`)
+      log(`dsh-ops-compat: reclaimed an older bash runtime generation: ${entry.name} (${(usage.bytes/1048576).toFixed(0)} MB)`)
     }catch{
       // Renamed but not deleted: the next sweep retries the `.stale-` directory.
       result.kept.push(entry.name)
@@ -393,7 +393,7 @@ export function reclaimBashGenerations(root: string, current: string, {
     if(dryRun){result.removed.push(entry.name);result.bytes+=usage.bytes;continue}
     try{
       remove(staging);result.removed.push(entry.name);result.bytes+=usage.bytes
-      log(`dsh-ops: removed an interrupted bash runtime staging copy: ${entry.name} (${(usage.bytes/1048576).toFixed(0)} MB)`)
+      log(`dsh-ops-compat: removed an interrupted bash runtime staging copy: ${entry.name} (${(usage.bytes/1048576).toFixed(0)} MB)`)
     }catch{ /* held by a scanner; a later sweep retries */ }
   }
   // Quarantined generations (a runtime copy that did not verify) are kept while any shell may
@@ -419,7 +419,7 @@ export function reclaimBashGenerations(root: string, current: string, {
         remove(retired)
         result.removed.push(entry.name)
         result.bytes+=usage.bytes
-        log(`dsh-ops: reclaimed a quarantined bash runtime copy: ${entry.name} (${(usage.bytes/1048576).toFixed(0)} MB)`)
+        log(`dsh-ops-compat: reclaimed a quarantined bash runtime copy: ${entry.name} (${(usage.bytes/1048576).toFixed(0)} MB)`)
       }catch{ /* renamed but not deleted: the next sweep retries the .stale- copy */ }
     }
   }
@@ -534,7 +534,7 @@ export function confinedBash(file: string, {home=process.env.DSH_HOME ?? path.jo
       // under a stale name for the next sweep, never a renamed directory whose identity disagrees.
       try{ fs.writeFileSync(path.join(candidate,'.ops-ipc.json'),JSON.stringify({...m,identity,payloadIdentity:identity,source:root})+'\n') }catch{ continue }
       try{ renameWithRetry(candidate,target) }catch{ continue }
-      console.error(`dsh-ops: adopted the existing bash runtime generation ${name} as ${identity}`)
+      console.error(`dsh-ops-compat: adopted the existing bash runtime generation ${name} as ${identity}`)
       return true
     }
     return false
@@ -590,7 +590,7 @@ export function confinedBash(file: string, {home=process.env.DSH_HOME ?? path.jo
     } finally {
       // Cleanup must never replace the classified failure above with a Windows sharing error (#512).
       try {fs.rmSync(stage,{recursive:true,force:true})} catch(cleanupError){
-        console.error(`dsh-ops: could not remove an interrupted staging copy ${stage}: ${errorMessage(cleanupError)}; a later sweep retries it`)
+        console.error(`dsh-ops-compat: could not remove an interrupted staging copy ${stage}: ${errorMessage(cleanupError)}; a later sweep retries it`)
       }
     }
   }

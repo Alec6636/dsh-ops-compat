@@ -356,7 +356,7 @@ await test('a closed publication drops both listeners and stops reading definiti
     const a = agentScope(ctx, 'closed-cache')
     const counted = countDefinitions(tools)
     const change = 'ctx.on("tools/change")', dispatch = 'ctx.on("internal/dispatch")'
-    const lifetime = 'dsh-ops: registry publication lease'
+    const lifetime = 'dsh-ops-compat: registry publication lease'
     const listeners = () => [liveEffects(ctx, change), liveEffects(ctx, dispatch), liveEffects(ctx, lifetime)]
     counted.reset()
     ctx.emit('tools/change')
@@ -407,7 +407,7 @@ await test('a registration closed from its own notification is withdrawn, not ca
   let first, second, next, remove, stop
   try {
     const a = agentScope(ctx, 'postclose-a')
-    const lifetime = 'dsh-ops: registry publication lease'
+    const lifetime = 'dsh-ops-compat: registry publication lease'
     const baseline = liveEffects(a.ctx, lifetime)
     first = await acquire(a.ctx, a, name, canonical)
     second = await acquire(a.ctx, a, name, canonical)

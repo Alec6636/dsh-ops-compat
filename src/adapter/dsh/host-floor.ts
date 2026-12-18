@@ -36,6 +36,6 @@ export async function assertHostFloor(ctx: Context): Promise<void> {
   const { runtimeVersion: version } = await runtimeVersion(ctx)
   if (semver.valid(version) === null) return
   if (!semver.satisfies(version, range, { includePrerelease: true })) {
-    throw new Error(`The running host reports DSH ${version}, outside the supported range ${range} (package.json engines.dsh). The host may skip this bundle before activation. Use a compatible host or dsh-ops build.`)
+    throw new Error(`The running host reports DSH ${version}, outside the supported range ${range} (package.json engines.dsh). The host may skip this bundle before activation. Use a compatible host or dsh-ops-compat build.`)
   }
 }

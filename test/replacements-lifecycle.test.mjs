@@ -102,7 +102,7 @@ await test('scope disposal during registration cannot interrupt the next agent r
   const effect = retiring.ctx.effect.bind(retiring.ctx)
   let disposal
   retiring.ctx.effect = (body, label) => {
-    if (label === 'dsh-ops: registry publication lease') {
+    if (label === 'dsh-ops-compat: registry publication lease') {
       retiring.ctx.effect = effect
       disposal = scopes[0].rawDispose()
     }
@@ -120,7 +120,7 @@ await test('a live agent publication failure is reported without stopping siblin
   const effect = broken.ctx.effect.bind(broken.ctx)
   const failure = new Error('fixture publication failure')
   broken.ctx.effect = (body, label) => {
-    if (label === 'dsh-ops: registry publication lease') throw failure
+    if (label === 'dsh-ops-compat: registry publication lease') throw failure
     return effect(body, label)
   }
   try {
@@ -190,7 +190,7 @@ await test('queued registration skips a disposed owner while its lease teardown 
   const effect = retiring.ctx.effect.bind(retiring.ctx)
   let teardownStarted = false, queuedLeases = 0
   // Cordis unloads effects in parallel: delay this lease's cancellation itself.
-  retiring.ctx.effect = (body, label) => label === 'dsh-ops: registry publication lease' ? effect(() => {
+  retiring.ctx.effect = (body, label) => label === 'dsh-ops-compat: registry publication lease' ? effect(() => {
     ++queuedLeases
     const dispose = body()
     return async () => { teardownStarted = true; await teardown; return dispose() }

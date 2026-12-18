@@ -23,7 +23,7 @@ export function apply(ctx: Context, rawConfig: unknown): void {
   if (retiredLegacyRow(ctx, 'panel')) return
   const config = resolvePanelConfig(configObject(rawConfig))
   if (!config.capture) {
-    ctx.logger.info('dsh-ops: legacy panel capture:false remains off. Set capture:true only when collection is wanted; the row switch stops collection.')
+    ctx.logger.info('dsh-ops-compat: legacy panel capture:false remains off. Set capture:true only when collection is wanted; the row switch stops collection.')
     return
   }
   const collector = createPanelCollector({
@@ -33,5 +33,5 @@ export function apply(ctx: Context, rawConfig: unknown): void {
   })
   ctx.on('session/event', (session, event) => { collector.observe(session, event) })
   ctx.on('session/disposed', session => { void collector.close(session?.id) })
-  ctx.effect(() => () => collector.stop(), 'dsh-ops: panel capture')
+  ctx.effect(() => () => collector.stop(), 'dsh-ops-compat: panel capture')
 }

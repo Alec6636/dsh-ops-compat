@@ -3,7 +3,7 @@
   "manifestVersion": "0.15",
   "id": "dsh-ops-compat.native",
   "name": "dsh-ops-compat",
-  "version": "0.6.0",
+  "version": "0.7.1",
   "license": "MIT",
   "facets": {
     "host": {
@@ -41,10 +41,11 @@
       {
         "icon": "./docs/assets/icon.png",
         "title": "dsh-ops-compat",
-        "description": "Community-compatible fork of dsh-ops for DSH 0.2.2 through 0.3.0: optional Bash and native Rust file tools for token efficiency. PowerShell remains host-managed",
+        "description": "Compatibility-maintained DSH plugin for 0.2.2 through 0.3.0, including 0.3.0-rc.5: optional Bash and native Rust file tools for token efficiency. PowerShell remains host-managed",
         "locales": [
           "locale/en.json",
-          "locale/zh.json"
+          "locale/zh.json",
+          "locale/zh-HK.json"
         ]
       }
     ],

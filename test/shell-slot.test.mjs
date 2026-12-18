@@ -111,7 +111,7 @@ for (const preset of ['standard', 'cordis']) {
       const peer = await mint('peer-' + preset, { preset, pwsh: false })
       const assembly = await assemble(agent)
       for (const name of ['ops_glob', 'ops_grep', 'ops_inspect_local_file', 'ops_discover_tools']) {
-        assert.ok(assembly.tools.some(tool => tool.name === name), `${name} is resident or the discovery entry`)
+        assert.ok(assembly.tools.some(tool => tool.name === name), `${name} is resident or the discovery entry (available: ${assembly.tools.map(tool => tool.name).join(', ')})`)
       }
       const fileText = assembly.sections.find(section => section.name === modeSectionName('mode-' + preset))?.text ?? ''
       assert.match(fileText, /^# Repository file tools/m)

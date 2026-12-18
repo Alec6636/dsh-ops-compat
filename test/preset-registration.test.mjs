@@ -295,7 +295,7 @@ await test('disposing the injected fiber releases the registration', async () =>
   const { root, events } = stubRoot(registry)
   registerOpsPtcPreset(root)
   await waitFor(() => registry.state.definitions.length === 1, { what: 'the ops-ptc registration' })
-  const effect = events.effects.find(entry => entry.label === 'dsh-ops: ops-ptc preset')
+  const effect = events.effects.find(entry => entry.label === 'dsh-ops-compat: ops-ptc preset')
   assert.ok(effect !== undefined, 'the registration is owned by a tracked effect')
   await effect.cleanup()
   await waitFor(() => registry.state.disposed === 1, { what: 'the released registration' })
@@ -397,7 +397,7 @@ await test('the action reports a rejected settings write and leaves the default 
   assert.equal(answer.status, 'failed')
   assert.match(answer.message, /cannot persist the default agent preset: denied/)
   assert.equal(registry.defaultId, 'standard')
-  assert.match(warnings[0] ?? '', /dsh-ops: cannot persist the default agent preset: denied\./)
+  assert.match(warnings[0] ?? '', /dsh-ops-compat: cannot persist the default agent preset: denied\./)
 })
 
 await test('a failed registration leaves the default alone and the action unavailable', async () => {
@@ -418,7 +418,7 @@ await test('teardown releases the preset but keeps the operator default', async 
   const { root, events } = stubRoot(registry)
   registerOpsPtcPreset(root)
   await settle(registry)
-  const effect = events.effects.find(entry => entry.label === 'dsh-ops: ops-ptc preset')
+  const effect = events.effects.find(entry => entry.label === 'dsh-ops-compat: ops-ptc preset')
   await effect.cleanup()
   assert.equal(registry.state.disposed, 1, 'the registration is released')
   assert.deepEqual(registry.state.updates, [], 'an unload never rewrites the default')
@@ -431,7 +431,7 @@ await test('a deployment without the preset registry is left alone', async () =>
   assert.equal(events.inject.length, 1)
   // The row still owns its unload lease (#928), but without a registration it
   // never served anything, and the lease cleanup writes nothing.
-  assert.deepEqual(events.effects.map(entry => entry.label), ['dsh-ops: ops-ptc preset default lease'])
+  assert.deepEqual(events.effects.map(entry => entry.label), ['dsh-ops-compat: ops-ptc preset default lease'])
   await events.effects[0].cleanup()
 })
 

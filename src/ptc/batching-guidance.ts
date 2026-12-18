@@ -65,7 +65,7 @@ let warnedAnchor = false
 function warnUnavailable(location: string, error: unknown): void {
   if (warned) return
   warned = true
-  console.warn('dsh-ops: batching guidance is unavailable at ' + location + '; guidance is skipped. ' + String(error))
+  console.warn('dsh-ops-compat: batching guidance is unavailable at ' + location + '; guidance is skipped. ' + String(error))
 }
 
 /**
@@ -429,7 +429,7 @@ function replaceSandboxLesson(text: string, mode: SandboxMode): string {
   if (start < 0) {
     if (!warnedSandboxAnchor) {
       warnedSandboxAnchor = true
-      console.warn('dsh-ops: the batching guidance lost its "' + SANDBOX_SECTION_HEADING
+      console.warn('dsh-ops-compat: the batching guidance lost its "' + SANDBOX_SECTION_HEADING
         + '" anchor; the sandbox lesson is inserted before the first section instead.')
     }
     const at = nextHeading(lines, 0)
@@ -459,7 +459,7 @@ function replaceLoaderLesson(text: string, surface: GuidanceSurface): string {
     // then still keep the lesson free of an unreachable call.
     if (!warnedAnchor) {
       warnedAnchor = true
-      console.warn('dsh-ops: the batching guidance lost its "' + LOAD_SECTION_HEADING
+      console.warn('dsh-ops-compat: the batching guidance lost its "' + LOAD_SECTION_HEADING
         + '" anchor; the load step is replaced before the first section instead.')
     }
     const body = dropLoadSections(stripLoader(lines))

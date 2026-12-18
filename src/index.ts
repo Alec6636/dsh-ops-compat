@@ -42,7 +42,7 @@ export async function apply(root: Context, rawConfig: unknown): Promise<void> {
     if (!state.enabled) return
     const payload = slice ?? state.raw ?? state.config
     if (state.raw === undefined && slice === undefined) {
-      await host.plugin({ name: `dsh-ops/${moduleName(module)}`, apply: (ctx: Context) => { (module.apply as (ctx: Context, config: unknown) => void)(ctx, state.config) } })
+      await host.plugin({ name: `dsh-ops-compat/${moduleName(module)}`, apply: (ctx: Context) => { (module.apply as (ctx: Context, config: unknown) => void)(ctx, state.config) } })
       return
     }
     await host.plugin(module, payload)
@@ -51,7 +51,7 @@ export async function apply(root: Context, rawConfig: unknown): Promise<void> {
   // per shutdown), so its validated budget is installed here instead of inside each consumer.
   const retention = config.resultCache
   configureResultCacheGc(retention.enabled ? retention.config : undefined)
-  root.effect(() => () => configureResultCacheGc(undefined), 'dsh-ops: result cache retention')
+  root.effect(() => () => configureResultCacheGc(undefined), 'dsh-ops-compat: result cache retention')
   // The ops-ptc preset is a runtime contribution, not a bundle row: registering it
   // through the host registry means disabling this row can never leave a profile's
   // selected preset dangling. It never blocks the rest of apply.
@@ -69,12 +69,12 @@ export async function apply(root: Context, rawConfig: unknown): Promise<void> {
   try {
     // The browser half mounts its `opsSettings` remote; the legacy shell row used
     // to provide that seam, so the merged row owns it now.
-    await host.plugin({ name: 'dsh-ops/runtime-settings',
+    await host.plugin({ name: 'dsh-ops-compat/runtime-settings',
       apply: (ctx: Context) => mountRuntimeSettings(ctx, { config: () => rawConfig, applyDefaultPreset: () => preset.applyDefault() }) })
     for (const mode of MODE_IDS) {
       const state = config[mode]
       const effective = resolveModeConfig(effectiveMode(state, config.global, typeof config.other.raw?.pwsh7Link === 'boolean' ? config.other.raw.pwsh7Link : companionVersion({ sweep: false }) !== undefined), mode)
-      await host.plugin({ name: `dsh-ops/consumer-${mode}`, async apply(ctx: Context) {
+      await host.plugin({ name: `dsh-ops-compat/consumer-${mode}`, async apply(ctx: Context) {
         applyResolvedMode(ctx, effective, mode, { enabled: state.enabled,
           discovery: { ...config.discovery.config, enabled: config.discovery.enabled },
           dynamic: dynamicForMode(state, config.global) })
@@ -91,7 +91,7 @@ export async function apply(root: Context, rawConfig: unknown): Promise<void> {
       const resolved = resolveIntegrationConfig(options)
       const linked = typeof config.other.raw?.pwsh7Link === 'boolean' ? config.other.raw.pwsh7Link : companionVersion({ sweep: false }) !== undefined
       const effective = gateConsumer(resolved, config.global, linked)
-      await host.plugin({ name: `dsh-ops/custom-${resolved.preset}`, apply(ctx: Context) { return mountIntegration(ctx, effective) } })
+      await host.plugin({ name: `dsh-ops-compat/custom-${resolved.preset}`, apply(ctx: Context) { return mountIntegration(ctx, effective) } })
     }
     await mount(downloadGuardModule, config['download-guard'], { downloadGuard: config['download-guard'].config })
     await mount(panelModule, config.panel)

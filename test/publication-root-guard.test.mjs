@@ -81,7 +81,7 @@ await test('the refusal queue falls back to the caller lifetime when the root re
   })
   await wait(20)
   assert.equal(applied, 1, 'a refused root effect must not lose the queued registration')
-  assert.ok(ctx.effects.includes('dsh-ops: registry refusal queue'), 'teardown is registered on the caller instead')
+  assert.ok(ctx.effects.includes('dsh-ops-compat: registry refusal queue'), 'teardown is registered on the caller instead')
   dispose()
 })
 

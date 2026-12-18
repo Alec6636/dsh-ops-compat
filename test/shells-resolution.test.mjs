@@ -2,7 +2,7 @@
  * The shell ladder's resolution order: the configured path, the plugin's own
  * copies, PATH, and the well-known installs — plus the two phase-C layouts the
  * resolver must see (`@dsh-ops/<shell>-<platform>-<arch>` packages and the
- * `dsh-ops provision-shells` store).
+ * `dsh-ops-compat provision-shells` store).
  *
  * Every case is a fake by construction — temp directories, a synthetic PATH,
  * and a staged store or package tree — because a suite that asserted "Git for
@@ -425,7 +425,7 @@ await test('the pin table names one upstream release per shell, and nothing is s
   assert.equal(pwshArm64?.executableRelativePath, 'bin/pwsh')
   // The one published layout each archive has, and the store path both sides of
   // the L3 contract compute.
-  const shellHome = process.platform === 'win32' ? 'C:\\home' : '/home/dsh-ops'
+  const shellHome = process.platform === 'win32' ? 'C:\\home' : '/home/dsh-ops-compat'
   assert.equal(provisionedShellVersionDir({ kind: 'pwsh', version: '7.6.6', env: { DSH_HOME: shellHome } }),
     path.join(shellHome, 'dsh-ops-compat', 'shells', 'pwsh', '7.6.6'))
 })
@@ -435,7 +435,7 @@ await test('a platform the pins do not cover has no pin, and the store still res
   assert.equal(shellUpstreamPin({ kind: 'bash', platform: 'darwin', arch: 'arm64' }), undefined)
 })
 
-// --- the provisioned copies (`dsh-ops provision-shells`)
+// --- the provisioned copies (`dsh-ops-compat provision-shells`)
 
 await test('provisioned Bash outranks other copies while legacy PowerShell remains host-owned', async () => {
   await withTempDir('shells-provisioned', async (dir) => {

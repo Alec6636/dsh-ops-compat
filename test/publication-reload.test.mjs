@@ -28,7 +28,7 @@ async function reloadFixture(body) {
   } })
   const effect = owner.effect.bind(owner)
   // Hold the actual publication cancellation too: Cordis runs unload effects in parallel.
-  owner.effect = (setup, label) => label === 'dsh-ops: registry publication lease' ? effect(() => {
+  owner.effect = (setup, label) => label === 'dsh-ops-compat: registry publication lease' ? effect(() => {
     const dispose = setup()
     return async () => { await barrier; dispose() }
   }, label) : effect(setup, label)

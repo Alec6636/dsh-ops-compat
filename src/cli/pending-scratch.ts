@@ -1,6 +1,6 @@
 /**
  * Kept provision scratch directories: a failed download keeps its bytes for
- * diagnosis, a durable record under "<DSH_HOME>/dsh-ops/pending" says where they
+ * diagnosis, a durable record under "<DSH_HOME>/dsh-ops-compat/pending" says where they
  * are, and the next provision reclaims the **registered** ones under an explicit
  * byte / count / age budget.
  *
@@ -19,7 +19,7 @@ import { dshHome } from '../paths.js'
 import { errorMessage } from '../shells/types.js'
 
 /** The receipt directory below DSH_HOME. */
-export const PENDING_DIR_PATH = 'dsh-ops/pending'
+export const PENDING_DIR_PATH = 'dsh-ops-compat/pending'
 
 /** The record schema this build writes and reads. */
 export const PENDING_VERSION = 1
@@ -323,7 +323,7 @@ export function sweepPendingScratch(options: PendingOptions & {
   for (const item of plan.items) {
     if (item.decision === 'unverified') {
       result.unverified.push(item.scratch)
-      log('dsh-ops: kept an unverified provision scratch ' + item.scratch + ': ' + (item.detail ?? 'no ownership evidence'))
+      log('dsh-ops-compat: kept an unverified provision scratch ' + item.scratch + ': ' + (item.detail ?? 'no ownership evidence'))
       continue
     }
     if (item.decision === 'kept') {
@@ -335,7 +335,7 @@ export function sweepPendingScratch(options: PendingOptions & {
       rename(item.scratch, aside)
     } catch (error) {
       result.kept.push(item.scratch)
-      log('dsh-ops: could not move aside the provision scratch ' + item.scratch + ': ' + errorMessage(error))
+      log('dsh-ops-compat: could not move aside the provision scratch ' + item.scratch + ': ' + errorMessage(error))
       continue
     }
     try {
@@ -343,7 +343,7 @@ export function sweepPendingScratch(options: PendingOptions & {
       result.removed.push(item.scratch)
       result.bytes += item.measuredBytes
       discardPendingRecord(root, item.kind, item.pinSha256)
-      log('dsh-ops: reclaimed a kept provision scratch ' + path.basename(item.scratch) + ' (' + item.measuredBytes + ' bytes)')
+      log('dsh-ops-compat: reclaimed a kept provision scratch ' + path.basename(item.scratch) + ' (' + item.measuredBytes + ' bytes)')
     } catch (error) {
       // The record now names the aside directory, so the next sweep retries it.
       try {
@@ -356,7 +356,7 @@ export function sweepPendingScratch(options: PendingOptions & {
         continue
       }
       result.kept.push(aside)
-      log('dsh-ops: removed nothing from the kept provision scratch ' + aside + ': ' + errorMessage(error))
+      log('dsh-ops-compat: removed nothing from the kept provision scratch ' + aside + ': ' + errorMessage(error))
     }
   }
   return result

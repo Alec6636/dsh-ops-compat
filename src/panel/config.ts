@@ -16,7 +16,7 @@ export const PANEL_DEFAULTS: PanelConfig = Object.freeze({ capture: true, textLi
 export class PanelConfigError extends Error {
   /** @param {string} message - what is wrong and what is accepted. */
   constructor(message: string) {
-    super(`dsh-ops panel config: ${message}`)
+    super(`dsh-ops-compat panel config: ${message}`)
     this.name = 'PanelConfigError'
   }
 }

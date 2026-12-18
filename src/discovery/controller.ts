@@ -82,7 +82,7 @@ export function mountDiscovery(root: Context, raw: unknown, gate: DiscoveryGate)
   try { if (config.allowedTools.length || config.alwaysLoaded.length) worker = resolveWorker(config) }
   catch (error) {
     if (config.required) throw error
-    root.logger.warn('dsh-ops: discovery worker unavailable; built-in tools stay unpublished.')
+    root.logger.warn('dsh-ops-compat: discovery worker unavailable; built-in tools stay unpublished.')
     if (!externalEnabled) return
   }
   root.inject(externalEnabled ? ['tools', 'systemPrompt'] : ['tools', 'systemPrompt', 'sandboxPolicy', 'subprocess'], async ctx => {
@@ -252,7 +252,7 @@ export function mountDiscovery(root: Context, raw: unknown, gate: DiscoveryGate)
         // This is ready's own rejection path: cleanup must never await ready,
         // replace the original error, or remove a newer attachment.
         try { if (entries.get(agent) === entry) await detach(agent) }
-        catch { ctx.logger.warn('dsh-ops: discovery attachment cleanup failed') }
+        catch { ctx.logger.warn('dsh-ops-compat: discovery attachment cleanup failed') }
         throw error
       })
       return entry.ready
@@ -274,18 +274,18 @@ export function mountDiscovery(root: Context, raw: unknown, gate: DiscoveryGate)
       entry.files.clear()
       await settle(() => entry.runtime.stop())
       await settle(async () => {
-        if (await entry.calls.stop('Discovery consumer disposed', false)) ctx.logger.warn('dsh-ops: external calls were cancelled but may still be running; effects are unknown. No operation was replayed.')
+        if (await entry.calls.stop('Discovery consumer disposed', false)) ctx.logger.warn('dsh-ops-compat: external calls were cancelled but may still be running; effects are unknown. No operation was replayed.')
       })
       await settle(() => entry.fiber?.dispose())
       if (errors.length) throw new AggregateError(errors, 'Discovery detach failed')
     }
     const refresh = (): void => {
       for (const [agent, entry] of entries) {
-        if (!owns(agent)) void detach(agent).catch(() => ctx.logger.warn('dsh-ops: background discovery detach failed'))
+        if (!owns(agent)) void detach(agent).catch(() => ctx.logger.warn('dsh-ops-compat: background discovery detach failed'))
         else { rotateFiles(agent, entry); syncExternal(agent, entry) }
       }
       for (const agent of ctx.get('agents')?.list() ?? []) if (owns(agent)) void attach(agent).catch(() => {
-        ctx.logger.warn('dsh-ops: background discovery attachment failed')
+        ctx.logger.warn('dsh-ops-compat: background discovery attachment failed')
       })
     }
     ownership = await ownScopes(ctx, 'discovery', refresh, gate.allows)
@@ -324,8 +324,8 @@ export function mountDiscovery(root: Context, raw: unknown, gate: DiscoveryGate)
         }
       }
     })
-    ctx.effect(() => onProvidersChange(ctx, refresh), 'dsh-ops: external discovery providers')
-    if (gate.watch) ctx.effect(() => gate.watch!(refresh), 'dsh-ops: discovery consumer observer')
+    ctx.effect(() => onProvidersChange(ctx, refresh), 'dsh-ops-compat: external discovery providers')
+    if (gate.watch) ctx.effect(() => gate.watch!(refresh), 'dsh-ops-compat: discovery consumer observer')
     ctx.effect(() => prompt.section({ name: ownership!.sectionName('dsh-ops:discovery-tools'), order: 3253, interpolate: false, text: context => {
       const agent = context.scope as Agent, entry = entries.get(agent)
       if (gate.guidance === false || !entry || !owns(agent)) return ''
@@ -338,8 +338,8 @@ export function mountDiscovery(root: Context, raw: unknown, gate: DiscoveryGate)
       // leaves behind, so this presentation feeds them too (#1085).
       const policy = renderToolingPolicy({ published, hosted: callable, shellComponent: false, extraGuidance: gate.extraGuidanceOwner?.(agent) ? '' : gate.extraGuidance })
       return [policy, directory].filter(Boolean).join('\n\n')
-    } }), 'dsh-ops: discovered capability guidance')
-    ctx.effect(() => async () => { stopped = true; await Promise.allSettled([...entries.keys()].map(detach)); ownership?.dispose() }, 'dsh-ops: discovery lifecycle')
+    } }), 'dsh-ops-compat: discovered capability guidance')
+    ctx.effect(() => async () => { stopped = true; await Promise.allSettled([...entries.keys()].map(detach)); ownership?.dispose() }, 'dsh-ops-compat: discovery lifecycle')
     ownership.refresh()
     await Promise.all((ctx.get('agents')?.list() ?? []).map(attach))
   })

@@ -35,6 +35,6 @@ export function mountRuntimeSettings(root: Context, options: { config?: () => un
     const service = new RuntimeActions({ run: runtimeProcessRunner(ctx.subprocess), ...options, wizard })
     ctx.provide('opsSettings', service)
     ctx.typert.register({ package: 'dsh-ops-compat', face: 'host', schemas: [], model: { services: [], events: [], objects: [] }, invocations: RUNTIME_DESCRIPTORS })
-    ctx.effect(() => () => service.dispose(), 'dsh-ops: runtime settings actions')
+    ctx.effect(() => () => service.dispose(), 'dsh-ops-compat: runtime settings actions')
   })
 }

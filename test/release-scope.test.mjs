@@ -115,7 +115,7 @@ await test('release rejects a missing, duplicated or legacy component roster', a
     fs.writeFileSync(file, JSON.stringify(manifest))
     const result = run(root)
     assert.notEqual(result.status, 0)
-    assert.match(result.out, /exactly the merged dsh-ops component/)
+    assert.match(result.out, /exactly the merged dsh-ops-compat component/)
   }
 }))
 await test('IPC binary and source tampering fail the release closure', async () => withTempDir('release-ipc-tamper', root => {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/T-Auto/dsh-ops/bench/run.schema.json",
-  "title": "dsh-ops bench run.json",
+  "title": "dsh-ops-compat bench run.json",
   "description": "One sealed measurement, and the only place bench data lives (bench/README.md, hard boundary 1). The panel and the comparison read this document; nothing is inlined into panel.html. Event bodies are written as NDJSON while a sweep runs (crash safe) and merged into this document when it is sealed. Every numeric field names its unit in its description.",
   "type": "object",
   "additionalProperties": false,
@@ -11,7 +11,7 @@
     "meta": { "description": "Provenance of the sweep: what ran, where, on which runtime, and the exact command line. Every clock in this document that is not derived from the rows lives here or in `events.mergedAt`.", "type": "object", "additionalProperties": false,
       "required": ["benchVersion", "mode", "platform", "node", "argv", "startedAt", "endedAt", "arms"],
       "properties": {
-        "benchVersion": { "description": "Version of the bench harness (package.json of the dsh-ops checkout).", "type": "string" },
+        "benchVersion": { "description": "Version of the bench harness (package.json of the dsh-ops-compat checkout).", "type": "string" },
         "mode": { "description": "Measurement mode: \"ab\" is the model-driven token A/B, \"tools\" is the model-free deterministic tool-level comparison.", "enum": ["ab", "tools"] },
         "platform": { "description": "Host tag as <platform>-<arch>, e.g. linux-x64 or win32-x64.", "type": "string" },
         "node": { "description": "Node.js version the runner ran on, e.g. v24.21.0.", "type": "string" },

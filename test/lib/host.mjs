@@ -201,7 +201,7 @@ export function scopedToolNames(ctx, scopeKey) {
  *
  * This is the shape the shipped incident broke: a scope's registration must
  * stay in that scope, and the same name must be registrable in a second scope.
- * Nothing here belongs to dsh-ops, which is exactly the point.
+ * Nothing here belongs to dsh-ops-compat, which is exactly the point.
  * @param {Context} ctx - the host context (or a context mounted under it).
  * @param {object} options - the fixture inputs.
  * @param {string} options.scope - a display name for the fixture plugin.

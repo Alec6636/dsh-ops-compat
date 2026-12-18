@@ -1,19 +1,13 @@
+# dsh-ops-compat
 
-# dsh-ops
+`dsh-ops-compat` 是面向 DSH **0.2.2 至 0.3.0**（含 `0.3.0` 各预发布版与 `0.3.0-rc.5`）的社区维护工具增强外挂。它通过紧凑的 `ops_*` 文件工具与可选 Bash 降低 token 消耗，改动面小、对其他插件侵入低。
 
-以提高token效率为目的，提供新增的ops系列工具并隐藏部分官方工具为方案的插件，低改动面，低侵入性，与其他插件广泛兼容。
+- **独立包身份。** npm 包名、插件行名与 CLI 可执行名均为 `dsh-ops-compat`，可与其他社区版本并存安装。
+- **Windows 可选 Bash。** `ops_bash` 遵循 DSH 原生 Bash 语义；只有在某个预设中明确启用时，才替换该预设的官方 PowerShell，兼容模式保留宿主工具。
+- **按预设发布的 OPS 工具。** 标准、PTC、Cordis 与插件在运行时注册的 OPS PTC 预设会获得各自允许的工具。所有开关都可以关闭；极简模式保持简洁风格，仅在启用时加入动态工具加载。
+- **渐进式披露。** 可启用 DSH 预留的动态工具加载通道，在需要时才提供文档读取、超大范围多文件修改与批处理等高级能力，减少常见场景的 token 消耗且不撑大系统提示词。
+- **香港繁体中文。** 支持 `addLanguage` 的宿主可在 DSH 语言设置中选择 **繁體中文（香港）**。插件专有字典与设置、详情页面采用香港用語；旧宿主继续支持英文与简体中文。
 
-- （仅 Windows）启用与 dsh 原生 bash 行为一致的 ops_bash；启用模式行时用它替换官方 pwsh，兼容模式则保留官方工具
-- 为原版的预设（标准，ptc，创造）以及运行时注册的 `ops-ptc` 预设增加了一些好用的 ops 工具。该功能可关闭。极简模式仅增加下文的动态工具加载。
-- 启用 DSH 预留的 `tools_addition` 动态工具加载，并提供渐进式纰漏的工具，作为高级功能（如pdf、word读取、超多文件批量修改）的加载平台，大大减少常见特定场景的token消耗量，且不会导致系统提示词膨胀。
+打开 **插件** 页面，选择 `dsh-ops-compat` 行，再进入设置页。组合总开关位于各预设分区之上；状态卡会显示当前工具名。更改默认预设与可选的宿主 PowerShell 链接都是明确的单独操作，不会在重新加载时自动发生。
 
-向下翻页后点击“包含的组件”内的“dsh-ops>”进入设置界面。
-
-## 贡献者
-
-[![Contributors](https://contrib.rocks/image?repo=T-Auto/dsh-ops)](https://github.com/T-Auto/dsh-ops)
-
-## Star 趋势
-
-[![Star 趋势图](https://api.star-history.com/svg?repos=T-Auto/dsh-ops&type=Date)](https://star-history.com/#T-Auto/dsh-ops&Date)
-
+本次发布包内的预构建 worker 为 Windows x64。上游署名与 MIT 许可证保留在 `LICENSE`、`NOTICE` 与 `docs/PROVENANCE.md`。本分支为独立项目，未获上游维护者背书。

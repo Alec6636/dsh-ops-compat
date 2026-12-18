@@ -243,7 +243,7 @@ export async function main(argv, io = {}) {
   }
   if (name === '--version') {
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'))
-    out(`dsh-ops bench ${pkg.version} · ${platformTag()} · node ${process.version}`)
+    out(`dsh-ops-compat bench ${pkg.version} · ${platformTag()} · node ${process.version}`)
     return EXIT.ok
   }
   const command = COMMANDS.find((entry) => entry.name === name)

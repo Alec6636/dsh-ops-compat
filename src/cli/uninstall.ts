@@ -1,5 +1,5 @@
 /**
- * `dsh-ops uninstall`: report and remove what this plugin (and older versions
+ * `dsh-ops-compat uninstall`: report and remove what this plugin (and older versions
  * of it) installed outside the profile, without touching the profile install
  * itself.
  *
@@ -113,10 +113,10 @@ export function reportDirectory(label: string, dir: string) {
  */
 export function commandUninstall({ yes, purgeFastctx, dryRun }: { yes: boolean; purgeFastctx: boolean; dryRun: boolean }) {
   const removing = yes && !dryRun
-  console.log(`dsh-ops uninstall — ${removing ? 'removing' : 'report only (dry run; pass --yes to delete)'}`)
+  console.log(`dsh-ops-compat uninstall — ${removing ? 'removing' : 'report only (dry run; pass --yes to delete)'}`)
 
   const managed = managedDir()
-  const managedReport = reportDirectory(`managed files (<DSH_HOME>/dsh-ops)`, managed)
+const managedReport = reportDirectory(`managed files (<DSH_HOME>/dsh-ops-compat)`, managed)
   if (managedReport.missing) {
     console.log('  action:    nothing to remove')
   } else if (!removing) {
@@ -151,7 +151,7 @@ export function commandUninstall({ yes, purgeFastctx, dryRun }: { yes: boolean; 
   }
 
   console.log('\nplugin installation (not handled by this command)')
-  console.log('  action:    remove the plugin itself with `dsh plugin --profile <profile> remove dsh-ops`,')
+console.log('  action:    remove the plugin itself with `dsh plugin --profile <profile> remove dsh-ops-compat`,')
   console.log('             or the plugin_manager `remove_bundle` tool; this command only removes the')
   console.log('             runtime and state the plugin wrote outside the profile.')
 

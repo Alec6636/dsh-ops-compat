@@ -123,7 +123,7 @@ export function commandBashRuntime(action = 'status', options: BashRuntimeComman
   }
   else throw new Error('Expected bash-runtime status, install, remove, niubash, git, clean-cache or spill-report.')
   console.log(JSON.stringify(result, null, 2))
-  if (action === 'niubash' || action === 'managed') console.log('Remove bashPath from every preset section of the single dsh-ops row (and any custom preset options) that should use the default Niubash payload. No profile was changed.')
+  if (action === 'niubash' || action === 'managed') console.log('Remove bashPath from every preset section of the single dsh-ops-compat row (and any custom preset options) that should use the default Niubash payload. No profile was changed.')
   if (action === 'git') console.log('Set bashPath to the reported absolute executable on the preset section(s) that should use it. No profile was changed.')
   if (action === 'remove' && 'action' in result && result.action === 'preview') console.log('Pass --yes to remove only these managed Bash versions. Stop running Bash jobs before removal.')
   return 0

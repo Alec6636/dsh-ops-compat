@@ -5,6 +5,26 @@ All notable changes to this package are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1] — 2026-12-18
+
+- Remove the inherited upstream brand from user-facing surfaces: plugin metadata and detail pages, settings and status messages, CLI help, and bundled component labels now identify the package consistently as `dsh-ops-compat`. Internal compatibility keys and upstream history are retained only where required for loading, migration or attribution.
+- 从用户可见界面清理继承自上游的品牌：插件元数据与详情页、设置与状态提示、CLI 帮助和内建组件标签统一使用 `dsh-ops-compat`。内部兼容键与上游历史仅在加载、迁移或署名确有必要的位置保留。
+- Simplify the package description and keywords, refresh the English, Simplified Chinese and Hong Kong Traditional Chinese README version markers, and keep the Windows x64 host-smoke manifest assertion in sync with the new release.
+- 精简包描述与关键词，更新英文、简体中文与香港繁体中文 README 的版本标记，并同步 Windows x64 宿主冒烟脚本中的发布版本断言。
+- Complete the storage-path cleanup so managed shell, Niubash preparation, cache-reclaim and workspace-backup directories live under `dsh-ops-compat/` while legacy configuration keys remain readable for migration. Update the affected regression fixtures and the retired background-row warning.
+- 完成存储路径清理：受管 shell、Niubash 准备缓存、缓存回收及工作区备份目录统一归入 `dsh-ops-compat/`，旧配置键仍可用于迁移；同步修正相关回归夹具与已退役 background 行的提示。
+- Stabilize the Windows test-suite timeout cleanup so a stuck child process cannot block the verifier indefinitely, and keep the locale, settings, cache, host-smoke and release-manifest checks aligned with the new identity.
+- 修复 Windows 测试套件超时清理，避免卡死的子进程无限阻塞验证；本地化、设置、缓存、宿主冒烟与发布清单检查同步使用新标识。
+
+## [0.7.0] — 2026-12-18
+
+- Declare DSH compatibility from `0.2.2-0` through `0.3.0` pre-releases and stable `0.3.0` (`>=0.2.2-0 <0.2.3-0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.3.1-0`), including the `0.3.0-rc.5` pre-release. Verified on Windows x64 headless against `0.2.2-rc.1` and `0.3.0-rc.3`; `0.3.0-rc.5` was not separately live-tested because it was not available on the public npm registry at release time. Hosts without a composed preset registry fall back to the Standard compatibility path.
+- 扩展 DSH 兼容范围至 `0.2.2-0` 至 `0.3.0` 预发布版及正式版（`>=0.2.2-0 <0.2.3-0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.3.1-0`），包含 `0.3.0-rc.5` 预发布版；在 Windows x64 无头宿主上实测 `0.2.2-rc.1`、`0.3.0-rc.3`。发布时公共 npm 尚未提供 `0.3.0-rc.5`，故未单独实机验证。没有已组合预设注册表的旧宿主回退到 Standard 兼容路径。
+- Refresh the fork's original identity: new package icon and SVG, concise English, Simplified Chinese and Hong Kong Traditional Chinese READMEs, matching localized plugin detail pages, and a plugin-owned `zh-HK` UI dictionary registered through `addLanguage` when the host provides it.
+- 更新本分支的原创标识：全新包图标与 SVG，重新整理的英文、简体中文、香港繁体中文 README，对应的本地化插件详情页，以及插件自有的 `zh-HK` 界面字典；宿主支持 `addLanguage` 时自动注册香港繁体中文选项，旧宿主保留原双语回退。
+- Clarify installation through the DSH plugin manager or composed CLI under the `dsh-ops-compat` package/row name, runtime boundaries, MIT provenance and the Windows x64 worker actually bundled in the tarball.
+- 明确 `dsh-ops-compat` 独立包名与插件行名下的插件管理器/CLI 安装方式、运行时边界、MIT 来源声明，以及 tarball 实际内置的 Windows x64 worker。
+
 ## [0.6.0] — 2026-12-18
 
 - Publish the independent community compatibility fork as `dsh-ops-compat`: package, profile registration name, CLI name and self-imports are renamed, and installation can coexist with upstream `dsh-ops`. Verified on Windows x64 headless against DSH `0.2.2-rc.1` and `0.3.0-rc.3`; the tarball bundles the Windows x64 worker.

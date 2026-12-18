@@ -124,12 +124,12 @@ export class NativeFileTools {
     this.stopped = true
     this.readDedup.dispose()
     this.resultAdmission.dispose()
-    safeDisposeAll([this.unregisterProvider].filter((dispose): dispose is () => void => typeof dispose === 'function'), error => this.report('dsh-ops: Native pager teardown failed: ' + error, 'warn'), 'result provider')
+    safeDisposeAll([this.unregisterProvider].filter((dispose): dispose is () => void => typeof dispose === 'function'), error => this.report('dsh-ops-compat: Native pager teardown failed: ' + error, 'warn'), 'result provider')
     this.unregisterProvider = undefined
     await this.calls.stop('Native file component unloaded')
     // Isolate each teardown: one throwing worker registration must not strand the rest.
     safeDisposeAll(this.disposers.splice(0), (error, where) => {
-      this.report(`dsh-ops: ${where} teardown failed: ${error instanceof Error ? error.message : String(error)}`, 'warn')
+      this.report(`dsh-ops-compat: ${where} teardown failed: ${error instanceof Error ? error.message : String(error)}`, 'warn')
     }, 'file runtime stop')
   }
 }

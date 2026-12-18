@@ -57,7 +57,7 @@ export function createPanelCollector(options: CollectorOptions = {}) {
   function fail(key: string, error: unknown) {
     if (activity.cancelled(error)) return
     const reason = error instanceof Error ? error.message : String(error)
-    note(key, `dsh-ops panel: capture failed (${key}): ${reason}; this session continues uncaptured.`, 'warn')
+    note(key, `dsh-ops-compat panel: capture failed (${key}): ${reason}; this session continues uncaptured.`, 'warn')
   }
 
   /** Recover the append log's header, size and persisted cap without retaining parsed payloads. */
@@ -92,7 +92,7 @@ export function createPanelCollector(options: CollectorOptions = {}) {
     if (existing !== undefined) return existing
     const paths = panelPaths(cwd, sessionId, { env })
     if (paths === undefined || typeof cwd !== 'string') {
-      note('invalid-workspace', `dsh-ops panel: not capturing session ${JSON.stringify(sessionId)}: `
+      note('invalid-workspace', `dsh-ops-compat panel: not capturing session ${JSON.stringify(sessionId)}: `
         + 'the session needs an absolute working directory outside the DSH home and a file-name-safe id.', 'warn')
       return undefined
     }

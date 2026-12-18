@@ -39,6 +39,6 @@ export function retired(ctx: Context | null | undefined, name: string): boolean 
   // `DSH_OPS_LEGACY_ROWS=1` keeps a retired module usable for verification of the
   // pre-merge behaviour; nothing in a normal profile sets it.
   if (ctx === null || ctx === undefined || mounting || !mergedBundle() || process.env.DSH_OPS_LEGACY_ROWS === '1') return false
-  ctx.logger?.warn?.(`dsh-ops: the saved "${name}" row is retired; the single dsh-ops row configures it. Remove that patch entry.`)
+  ctx.logger?.warn?.(`dsh-ops-compat: the saved "${name}" row is retired; the single dsh-ops-compat row configures it. Remove that patch entry.`)
   return true
 }

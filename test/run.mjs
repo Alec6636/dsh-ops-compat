@@ -57,7 +57,7 @@ const bashFixture = process.platform === 'win32'
 
 const selected = suites()
 if (selected.length === 0) {
-  console.error('dsh-ops test: no suites matched')
+  console.error('dsh-ops-compat test: no suites matched')
   process.exit(1)
 }
 
@@ -85,7 +85,7 @@ const SUITE_TIMEOUT_MS = (() => {
   if (raw === undefined || raw === '') return undefined
   const value = Number(raw)
   if (!Number.isFinite(value) || value <= 0) {
-    console.error(`dsh-ops test: invalid DSH_OPS_SUITE_TIMEOUT_MS: ${raw}`)
+    console.error(`dsh-ops-compat test: invalid DSH_OPS_SUITE_TIMEOUT_MS: ${raw}`)
     process.exit(2)
   }
   return value
@@ -93,7 +93,7 @@ const SUITE_TIMEOUT_MS = (() => {
 
 let jobs
 try { jobs = testJobs() } catch (error) {
-  console.error(`dsh-ops test: ${error.message}`)
+  console.error(`dsh-ops-compat test: ${error.message}`)
   process.exit(2)
 }
 
@@ -150,8 +150,8 @@ process.once('exit', () => removeRunRoot(runRoots.run))
 const started = Date.now()
 const durations = []
 const exclusiveNames = selected.filter(suite => EXCLUSIVE.has(path.basename(suite))).map(suite => path.basename(suite, '.test.mjs'))
-console.log(`dsh-ops test: ${selected.length} suites, ${jobs} worker(s); temp root ${runRoots.root}`)
-console.log(`dsh-ops test: exclusive suites run afterwards${exclusiveNames.length === 0 ? '' : `: ${exclusiveNames.join(', ')}`}`)
+console.log(`dsh-ops-compat test: ${selected.length} suites, ${jobs} worker(s); temp root ${runRoots.root}`)
+console.log(`dsh-ops-compat test: exclusive suites run afterwards${exclusiveNames.length === 0 ? '' : `: ${exclusiveNames.join(', ')}`}`)
 
 await runPool(selected, { jobs, exclusive: EXCLUSIVE, run: async suite => {
   const label = path.basename(suite)
@@ -191,8 +191,8 @@ const seconds = Math.round((Date.now() - started) / 1000)
 const passed = selected.length - failed - skipped
 const skipNote = skipped === 0 ? '' : `, ${skipped} skipped`
 if (failed === 0) {
-  console.log(`\ndsh-ops test: ${passed} suite(s) passed${skipNote} in ${seconds}s`)
+  console.log(`\ndsh-ops-compat test: ${passed} suite(s) passed${skipNote} in ${seconds}s`)
   process.exit(0)
 }
-console.error(`\ndsh-ops test: ${failed} of ${selected.length} suite(s) failed${skipNote} in ${seconds}s`)
+console.error(`\ndsh-ops-compat test: ${failed} of ${selected.length} suite(s) failed${skipNote} in ${seconds}s`)
 process.exit(1)

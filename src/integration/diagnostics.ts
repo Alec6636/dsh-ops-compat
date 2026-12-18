@@ -215,8 +215,8 @@ export function mountDiagnostics(root: Context, gate: PublicationGate): void {
       const entry = entries.get(agent)
       if (!entry) return
       entries.delete(agent)
-      try { entry.revoke?.() } catch (error) { ctx.logger.warn(`dsh-ops: diagnostics grant withdrawal failed: ${publicationError(error)}`) }
-      try { entry.lease?.dispose() } catch (error) { ctx.logger.warn(`dsh-ops: diagnostics publication release failed: ${publicationError(error)}`) }
+      try { entry.revoke?.() } catch (error) { ctx.logger.warn(`dsh-ops-compat: diagnostics grant withdrawal failed: ${publicationError(error)}`) }
+      try { entry.lease?.dispose() } catch (error) { ctx.logger.warn(`dsh-ops-compat: diagnostics publication release failed: ${publicationError(error)}`) }
     }
     const attach = async (agent: Agent): Promise<void> => {
       if (stopped || entries.has(agent) || !agent.ctx) return
@@ -240,7 +240,7 @@ export function mountDiagnostics(root: Context, gate: PublicationGate): void {
         await lease.ready()
       } catch (error) {
         if (entries.get(agent) === entry) detach(agent)
-        ctx.logger.warn(`dsh-ops: diagnostics publication failed: ${publicationError(error)}`)
+        ctx.logger.warn(`dsh-ops-compat: diagnostics publication failed: ${publicationError(error)}`)
       }
     }
     const reconcile = async (): Promise<void> => {
@@ -254,12 +254,12 @@ export function mountDiagnostics(root: Context, gate: PublicationGate): void {
     ctx.on('agent/disposed', async ({ agent }) => { detach(agent) })
     kick = () => { void reconcile() }
     ctx.on('session/event', (_session, event) => { if ((event as { type: string }).type === 'agent-preset/selected') kick() })
-    if (gate.watch) ctx.effect(() => gate.watch!(() => kick()), 'dsh-ops: diagnostics observer')
+    if (gate.watch) ctx.effect(() => gate.watch!(() => kick()), 'dsh-ops-compat: diagnostics observer')
     ctx.effect(() => async () => {
       stopped = true
       for (const agent of [...entries.keys()]) detach(agent)
       try { (await joined)?.ownership.dispose() } catch { /* the join already failed: nothing owns scopes */ }
-    }, 'dsh-ops: diagnostics lifecycle')
+    }, 'dsh-ops-compat: diagnostics lifecycle')
     // Kick the first pass without blocking the inject callback: mounting must not wait
     // for the scope join, or it delays every later injected callback of this row (#1129).
     kick()

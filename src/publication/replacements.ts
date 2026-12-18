@@ -79,7 +79,7 @@ export function mountReplacements(root: Context, publication: ReplacementPublica
       if (!states) { states = new Map(); ptcState.set(agent, states) }
       if (states.get(name) === state) return false
       states.set(name, state)
-      ctx.logger.info(`dsh-ops: ${mode} PTC official-tool hiding for ${name}: ${state}`)
+      ctx.logger.info(`dsh-ops-compat: ${mode} PTC official-tool hiding for ${name}: ${state}`)
       return true
     }
     // One presentation probe per activation: the predicate runs once per target
@@ -156,7 +156,7 @@ export function mountReplacements(root: Context, publication: ReplacementPublica
       }))
     }
     const warn = (agent: Agent, error: unknown): void => {
-      ctx.logger.warn(`dsh-ops: ${mode} replacement publication failed for agent ${agent.id}: ${publicationError(error)}`)
+      ctx.logger.warn(`dsh-ops-compat: ${mode} replacement publication failed for agent ${agent.id}: ${publicationError(error)}`)
     }
     const retire = (agent: Agent): void => {
       inactive.add(agent)
@@ -222,7 +222,7 @@ export function mountReplacements(root: Context, publication: ReplacementPublica
               inactive.add(agent)
               entries.delete(agent)
               try { lift(agent, entry) } catch (error) { warn(agent, error) }
-              ctx.logger.warn(`dsh-ops: ${mode} replacement scope linkage unavailable; keeping official tools for this agent`)
+              ctx.logger.warn(`dsh-ops-compat: ${mode} replacement scope linkage unavailable; keeping official tools for this agent`)
               return
             }
           }
@@ -362,7 +362,7 @@ export function mountReplacements(root: Context, publication: ReplacementPublica
                   notePtc(activation.agent, official, 'probe-failed')
                   if (!probeFailures.has(activation.agent)) {
                     probeFailures.add(activation.agent)
-                    ctx.logger.warn(`dsh-ops: ${mode} PTC presentation probe failed for ${official}: ${String(error)}`)
+                    ctx.logger.warn(`dsh-ops-compat: ${mode} PTC presentation probe failed for ${official}: ${String(error)}`)
                   }
                   return true
                 }
@@ -387,7 +387,7 @@ export function mountReplacements(root: Context, publication: ReplacementPublica
               unregister()
               lift(agent, entry)
               entries.delete(agent)
-              ctx.logger.warn(`dsh-ops: ${mode} replacement scope linkage unavailable; keeping official tools for this agent`)
+              ctx.logger.warn(`dsh-ops-compat: ${mode} replacement scope linkage unavailable; keeping official tools for this agent`)
             }
             return unregister
           })
@@ -455,7 +455,7 @@ export function mountReplacements(root: Context, publication: ReplacementPublica
       const value = (result as { value?: unknown } | undefined)?.value
       if (!unrecoverableCounterpartRuntime(value) || broken.has(exec.agent)) return decision
       broken.add(exec.agent)
-      ctx.logger.warn(`dsh-ops: ${mode} replacement counterpart ${exec.name} reported an unrecoverable runtime failure; the official tools stay available for this agent`)
+      ctx.logger.warn(`dsh-ops-compat: ${mode} replacement counterpart ${exec.name} reported an unrecoverable runtime failure; the official tools stay available for this agent`)
       if (alpha3) reconcile([exec.agent])
       return decision
     })
@@ -559,7 +559,7 @@ export function mountReplacements(root: Context, publication: ReplacementPublica
       return { ...result, sections }
     })
     ctx.on('session/event', (_session, event) => { if ((event as { type: string }).type === 'agent-preset/selected') reconcile() })
-    if (gate.watch) ctx.effect(() => gate.watch!(() => reconcile()), `dsh-ops: ${mode} replacement observer`)
+    if (gate.watch) ctx.effect(() => gate.watch!(() => reconcile()), `dsh-ops-compat: ${mode} replacement observer`)
     // A held step must lose a newly restricted fallback just as it loses an inherited official.
     // The host emits tools/change synchronously after changing its restriction layer.
     onToolChange(ctx, (scopes, origin) => {
@@ -619,7 +619,7 @@ export function mountReplacements(root: Context, publication: ReplacementPublica
       stopped = true
       if (scheduled !== undefined) clearImmediate(scheduled)
       for (const agent of entries.keys()) retire(agent)
-    }, `dsh-ops: ${mode} replacements`)
+    }, `dsh-ops-compat: ${mode} replacements`)
     reconcile()
   })
 }

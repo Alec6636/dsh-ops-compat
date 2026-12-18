@@ -58,8 +58,8 @@ await test('the merged row declares per-preset replacement preferences without a
   const rows = document.flatMap(item => item.insert ?? [])
   // The legacy hide-official row is no longer inserted; Compatibility is one
   // switch, so the bundle must not carry a per-tool replacement selection.
-  assert.equal(rows.some(row => row.name === 'dsh-ops/hide-official'), false)
-  assert.equal(rows.some(row => row.id === 'dsh-ops-compat'), false)
+  assert.equal(rows.some(row => row.name === 'dsh-ops-compat/hide-official'), false)
+  assert.equal(rows.some(row => row.id === 'dsh-ops'), false)
   const merged = rows.find(row => row.id === 'dsh-ops-compat')
   assert.ok(merged)
   assert.equal(merged.config.global.hideOfficialTools, true)

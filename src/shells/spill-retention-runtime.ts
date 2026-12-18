@@ -75,12 +75,12 @@ export function createSpillRetentionRuntime(config: SpillRetentionConfig, option
   let settlements = 0
   const announce = (result: SpillReport) => {
     if (result.fatal !== undefined) {
-      report('dsh-ops: spill retention skipped: ' + result.fatal)
+      report('dsh-ops-compat: spill retention skipped: ' + result.fatal)
       return
     }
-    if (result.ledger.degraded !== null) report('dsh-ops: spill ledger is memory-only: ' + result.ledger.degraded)
+    if (result.ledger.degraded !== null) report('dsh-ops-compat: spill ledger is memory-only: ' + result.ledger.degraded)
     if (result.failures.length > 0) {
-      report('dsh-ops: spill retention kept ' + String(result.failures.length) + ' file(s) it could not delete; the next pass retries them (' + result.failures[0].error + ')')
+      report('dsh-ops-compat: spill retention kept ' + String(result.failures.length) + ' file(s) it could not delete; the next pass retries them (' + result.failures[0].error + ')')
     }
   }
   const perform = (): SpillReport | undefined => {
@@ -89,7 +89,7 @@ export function createSpillRetentionRuntime(config: SpillRetentionConfig, option
       announce(result)
       return result
     } catch (error) {
-      try { report('dsh-ops: spill retention pass failed: ' + describeSpillError(error)) } catch { /* never fail the host */ }
+      try { report('dsh-ops-compat: spill retention pass failed: ' + describeSpillError(error)) } catch { /* never fail the host */ }
       return undefined
     }
   }

@@ -112,7 +112,7 @@ await test('shipped browser entry stays lazy and binds the one row page plus one
     assert.equal(result.ok, false); assert.match(result.error.message, /abort/i)
     assert.equal(dictionaries.namespace, 'dshOps')
     assert.deepEqual(Object.keys(dictionaries.values.en).sort(), Object.keys(dictionaries.values.zh).sort())
-    assert.deepEqual(ctx.get('slots').entries('plugins.row.config').map(value => value.options.key), ['dsh-ops#dsh-ops'])
+    assert.deepEqual(ctx.get('slots').entries('plugins.row.config').map(value => value.options.key), ['dsh-ops-compat#dsh-ops-compat'])
     // Two cards: the status/diagnostics card, and the catalog wizard, which costs the
     // operator model quota and therefore may not ride a card that renders everywhere.
     assert.deepEqual(ctx.get('slots').entries('plugins.detail.section').map(value => value.options.id),
@@ -165,7 +165,7 @@ await test('browser package declares its client facet and the bundle keeps the s
   assert.ok(!pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-primitives/client'))
   // The bundle inserts one row named like the package, so the browser half mounts
   // there and no carrier bundle is needed.
-  assert.match(fs.readFileSync(path.join(PACKAGE_ROOT, 'cordis.patch.yml'), 'utf8'), /- id: dsh-ops\s+name: dsh-ops\s/)
+  assert.match(fs.readFileSync(path.join(PACKAGE_ROOT, 'cordis.patch.yml'), 'utf8'), /- id: dsh-ops-compat\s+name: dsh-ops-compat\s/)
   for (const component of ['mode-minimal', 'mode-standard', 'mode-ptc', 'mode-ops-ptc', 'mode-cordis']) {
     assert.equal(pkg.exports[`./${component}`].default, `./lib/components/${component}/index.js`, component)
   }

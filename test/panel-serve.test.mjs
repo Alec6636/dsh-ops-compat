@@ -1,4 +1,4 @@
-/** `dsh-ops panel`: one loopback command that serves the viewer and one capture directory. */
+/** `dsh-ops-compat panel`: one loopback command that serves the viewer and one capture directory. */
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawn, spawnSync } from 'node:child_process'

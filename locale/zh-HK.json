@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-ops-compat",
+    "description": "面向 DSH 0.2.2 至 0.3.0（含 0.3.0-rc.5）的工具增強外掛：提供可選 Bash 與原生 Rust 檔案工具以提高 token 效率；PowerShell 繼續由宿主管理",
+    "detail": "docs/plugin-detail.zh-HK.md"
+  }
+}

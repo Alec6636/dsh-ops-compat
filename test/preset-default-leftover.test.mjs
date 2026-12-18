@@ -88,10 +88,10 @@ await test('unloading the row restores a profile default that still names the re
   const preset = { applyDefault: () => { throw new Error('this check never presses the button') } }
   assert.ok(registry.state.definitions.length === 1 || true, 'the registration is in flight')
   // The field state from an older install: the profile already names ops-ptc.
-  const release = await settleAndFind(registry, events, 'dsh-ops: ops-ptc preset')
+  const release = await settleAndFind(registry, events, 'dsh-ops-compat: ops-ptc preset')
   await release.cleanup()
   await waitFor(() => registry.state.disposed === 1, { what: 'the released registration' })
-  const lease = await settleAndFind(registry, events, 'dsh-ops: ops-ptc preset default lease')
+  const lease = await settleAndFind(registry, events, 'dsh-ops-compat: ops-ptc preset default lease')
   await lease.cleanup()
   await waitFor(() => registry.state.selected === 'standard', { what: 'the restored host default' })
   assert.deepEqual(registry.state.updates,
@@ -106,9 +106,9 @@ await test('an unload never touches a default that names another preset', async 
   const registry = stubRegistry('ptc')
   const { root, events } = stubRoot(registry)
   registerOpsPtcPreset(root, { warn: () => {} })
-  const release = await settleAndFind(registry, events, 'dsh-ops: ops-ptc preset')
+  const release = await settleAndFind(registry, events, 'dsh-ops-compat: ops-ptc preset')
   await release.cleanup()
-  const lease = await settleAndFind(registry, events, 'dsh-ops: ops-ptc preset default lease')
+  const lease = await settleAndFind(registry, events, 'dsh-ops-compat: ops-ptc preset default lease')
   await lease.cleanup()
   await new Promise(resolve => setImmediate(resolve))
   assert.deepEqual(registry.state.updates, [], 'a default another preset owns is never written')
@@ -120,7 +120,7 @@ await test('an unload without a settings service reports the leftover instead of
   const { root, events } = stubRoot(registry, null)
   const warnings = []
   registerOpsPtcPreset(root, { warn: message => { warnings.push(message) } })
-  const lease = await settleAndFind(registry, events, 'dsh-ops: ops-ptc preset default lease')
+  const lease = await settleAndFind(registry, events, 'dsh-ops-compat: ops-ptc preset default lease')
   await lease.cleanup()
   await new Promise(resolve => setImmediate(resolve))
   assert.equal(registry.state.selected, 'ops-ptc', 'nothing was written without a settings service')

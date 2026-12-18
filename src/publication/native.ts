@@ -45,7 +45,7 @@ export function mountNative(root: Context, config: ResolvedConfig, publication: 
   let worker: string
   try { worker = resolveWorker({ binaryPath: config.binaryPath }) } catch (error) {
     if (config.required) throw error
-    root.logger.warn(`dsh-ops: ${mode} mode cannot resolve its native worker; native file tools stay unpublished. ${String((error as Error)?.message ?? error)}`)
+    root.logger.warn(`dsh-ops-compat: ${mode} mode cannot resolve its native worker; native file tools stay unpublished. ${String((error as Error)?.message ?? error)}`)
     return () => false
   }
   root.inject(['tools', 'systemPrompt', 'sandboxPolicy', 'subprocess'], async ctx => {
@@ -59,10 +59,10 @@ export function mountNative(root: Context, config: ResolvedConfig, publication: 
     const clear = (entry: Entry): void => {
       entry.owned.clear()
       for (const dispose of entry.disposers.splice(0)) {
-        try { dispose() } catch (error) { ctx.logger.warn(`dsh-ops: ${mode} native publication cleanup failed: ${String(error)}`) }
+        try { dispose() } catch (error) { ctx.logger.warn(`dsh-ops-compat: ${mode} native publication cleanup failed: ${String(error)}`) }
       }
       entry.runtime.cancel('Mode row ownership changed')
-      void entry.runtime.stop().catch(error => ctx.logger.warn(`dsh-ops: ${mode} native runtime stop failed: ${String(error)}`))
+      void entry.runtime.stop().catch(error => ctx.logger.warn(`dsh-ops-compat: ${mode} native runtime stop failed: ${String(error)}`))
     }
     const publish = async (agent: Agent, entry: Entry): Promise<void> => {
       if (!entry.ctx) return
@@ -124,8 +124,8 @@ export function mountNative(root: Context, config: ResolvedConfig, publication: 
       }).catch(async error => {
         try {
           if (entries.get(agent) === entry) { detach(agent); await entry.fiber?.dispose() }
-        } catch { ctx.logger.warn(`dsh-ops: ${mode} native attachment cleanup failed`) }
-        ctx.logger.warn(`dsh-ops: ${mode} mode publication failed: ${publicationError(error)}`)
+        } catch { ctx.logger.warn(`dsh-ops-compat: ${mode} native attachment cleanup failed`) }
+        ctx.logger.warn(`dsh-ops-compat: ${mode} mode publication failed: ${publicationError(error)}`)
         throw error
       })
       void entry.ready.catch(() => {})
@@ -136,7 +136,7 @@ export function mountNative(root: Context, config: ResolvedConfig, publication: 
       entries.delete(agent)
       clear(entry)
       void Promise.resolve().then(() => entry.fiber?.dispose()).catch(error => {
-        ctx.logger.warn(`dsh-ops: ${mode} native scope disposal failed: ${String(error)}`)
+        ctx.logger.warn(`dsh-ops-compat: ${mode} native scope disposal failed: ${String(error)}`)
       })
     }
     const reconcile = (): void => {
@@ -163,7 +163,7 @@ export function mountNative(root: Context, config: ResolvedConfig, publication: 
       // that no longer matches must withdraw its surface.
       if ((event as { type: string }).type === 'agent-preset/selected') reconcile()
     })
-    if (gate.watch) ctx.effect(() => gate.watch!(reconcile), `dsh-ops: ${mode} publication observer`)
+    if (gate.watch) ctx.effect(() => gate.watch!(reconcile), `dsh-ops-compat: ${mode} publication observer`)
     for (const agent of ctx.get('agents')?.list?.() ?? []) if (cover(agent)) attach(agent)
     const renderGuidance = (agent: Agent, stepOrSet?: ToolStepOrSet): string => {
       if (!agent || stopped || section === null || !config.promptPolicy || !cover(agent)) return ''
@@ -181,13 +181,13 @@ export function mountNative(root: Context, config: ResolvedConfig, publication: 
       ctx.effect(() => prompt.section({
         name: modeSectionName(suffix), order: MODE_SECTION_ORDERS[suffix] ?? 3250, interpolate: false,
         text: context => renderGuidance(context.agent ?? context.scope as Agent, executionToolStep(context)),
-      }), `dsh-ops: ${mode} tooling guidance`)
+      }), `dsh-ops-compat: ${mode} tooling guidance`)
     }
     ctx.effect(() => () => {
       stopped = true
       for (const agent of [...entries.keys()]) detach(agent)
       ownership.dispose()
-    }, `dsh-ops: ${mode} native lifecycle`)
+    }, `dsh-ops-compat: ${mode} native lifecycle`)
     await Promise.all([...entries.values()].map(entry => entry.ready))
     ownership.refresh()
   })

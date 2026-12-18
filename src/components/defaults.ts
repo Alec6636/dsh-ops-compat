@@ -8,4 +8,4 @@ export function componentEnabled(component: Component, _platform: string): boole
   // Data capture and the TUI integration are opt-in for their own reasons.
   return !['download-guard', 'panel', 'tui'].includes(component)
 }
-export function componentEntry(component: Component): string { return `dsh-ops/${component}` }
+export function componentEntry(component: Component): string { return `dsh-ops-compat/${component}` }

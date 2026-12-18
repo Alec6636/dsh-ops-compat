@@ -84,7 +84,7 @@ export async function registerNativeCapability(ctx: Context, capability: NativeC
     for (const controller of row.calls) controller.abort(new Error('Native provider unloaded'))
     notify()
   }
-  ctx.effect(() => dispose, `dsh-ops: external capability ${definition.name}`)
+  ctx.effect(() => dispose, `dsh-ops-compat: external capability ${definition.name}`)
   notify()
   return dispose
 }

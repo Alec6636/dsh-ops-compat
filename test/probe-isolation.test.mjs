@@ -75,7 +75,7 @@ try {
 }
 
 const contract = contracts.legacy && contracts.v030 ? 'hybrid' : contracts.legacy ? 'legacy' : 'v030'
-console.log(`dsh-ops probe-isolation: contract=${contract}, @deepseek-ai/dsh-tools=${hostVersion}, legacy sha256=${legacySha256}, legacy=${contracts.legacy ? 'complete' : 'incomplete'}, v030=${contracts.v030 ? 'complete' : 'incomplete'}`)
+console.log(`dsh-ops-compat probe-isolation: contract=${contract}, @deepseek-ai/dsh-tools=${hostVersion}, legacy sha256=${legacySha256}, legacy=${contracts.legacy ? 'complete' : 'incomplete'}, v030=${contracts.v030 ? 'complete' : 'incomplete'}`)
 
 /** A child gets its own sub-home under the runner's throwaway DSH_HOME. */
 function childHome(name) {

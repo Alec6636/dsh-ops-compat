@@ -9,7 +9,7 @@ export function componentFacts(text) {
   // Preserve old archive fields, but report the shipped merged row by section.
   try {
     const rows = parse(text)
-    if (Array.isArray(rows) && rows.some(row => row?.id === 'dsh-ops')) {
+    if (Array.isArray(rows) && rows.some(row => row?.id === 'dsh-ops-compat')) {
       return Object.fromEntries(Object.entries(switchesFromDump(text) ?? {}).map(([name, value]) =>
         [name, value.enabled === null ? 'unknown' : value.enabled ? 'enabled' : 'disabled']))
     }

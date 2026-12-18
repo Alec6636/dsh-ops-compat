@@ -45,7 +45,7 @@ export async function registerNativeProvider(ctx: Context, definitions: ToolDefi
   const { scopeOf } = await loadScopes()
   const stop = registerNativeProviderAtScope(ctx, scopeOf(ctx), definitions, register, options)
   try { await nativeProviderReady(stop) } catch (error) {
-    try { stop() } catch (cleanup) { ctx.logger.warn(`dsh-ops: native provider cleanup failed: ${publicationError(cleanup)}`) }
+    try { stop() } catch (cleanup) { ctx.logger.warn(`dsh-ops-compat: native provider cleanup failed: ${publicationError(cleanup)}`) }
     throw error
   }
   return stop
@@ -92,7 +92,7 @@ export function registerNativeProviderAtScope(ctx: Context, scope: unknown, defi
     // and keep teardown observable after the row context begins unloading.
     notification = publicationRegistration(rootOf(ctx), () => { notify(); return notify })
   } catch (error) {
-    try { stop() } catch (cleanup) { ctx.logger.warn(`dsh-ops: native provider cleanup failed: ${publicationError(cleanup)}`) }
+    try { stop() } catch (cleanup) { ctx.logger.warn(`dsh-ops-compat: native provider cleanup failed: ${publicationError(cleanup)}`) }
     throw error
   }
   readiness.set(stop, async () => { await Promise.all([publicationReady(notification!), ...providers.map(provider => provider.ready())]) })

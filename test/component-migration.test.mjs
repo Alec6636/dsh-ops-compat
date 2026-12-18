@@ -15,7 +15,7 @@ const LEGACY_ROWS = [
   { id: 'dsh-ops-mode-minimal', name: 'dsh-ops/mode-minimal', config: { promptPolicy: true } },
   { id: 'dsh-ops-mode-standard', name: 'dsh-ops/mode-standard', config: { promptPolicy: true, required: false } },
   { id: 'dsh-ops-discovery', name: 'dsh-ops/discovery', config: { enabled: true, maxResults: 3 } },
-  { id: 'dsh-ops-compat', name: 'dsh-ops/compat', disabled: true },
+  { id: 'dsh-ops', name: 'dsh-ops/compat', disabled: true },
   { id: 'dsh-ops-panel', name: 'dsh-ops/panel', disabled: true, config: { capture: true, textLimit: 777 } },
   { id: 'dsh-ops-tui', name: 'dsh-ops/tui', disabled: true, config: { maxSessions: 32 } },
 ]

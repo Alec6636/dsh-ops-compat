@@ -26,7 +26,7 @@ export function apply(ctx: Context, rawConfig?: unknown): void {
   function report(next: State): void {
     if (state === next) return
     state = next
-    const prefix = 'dsh-ops: tuiPanels API v1'
+    const prefix = 'dsh-ops-compat: tuiPanels API v1'
     if (next === 'registered') ctx.logger.info(`${prefix} registered the OPS sidebar.`)
     else if (next === 'waiting') ctx.logger.warn(`${prefix} unavailable. Waiting for the service. Enable or upgrade dsh-TUI, or disable tui.enabled.`)
     else ctx.logger.warn(`${prefix} registration ${next}. Check dsh-TUI compatibility and panel admission. OPS tools are unchanged.`)

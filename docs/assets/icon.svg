@@ -1,12 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
-  <g stroke="#7C7C82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4.2" y="6.2" width="27.6" height="23.6" rx="4.2" />
-    <path d="M10 14.4l4 3.8-4 3.8" />
-    <path d="M17.4 22h4.4" />
-    <path d="M25.6 13v10" />
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="22" y1="12" x2="234" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07131F"/>
+      <stop offset=".56" stop-color="#0C2635"/>
+      <stop offset="1" stop-color="#123845"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(76 54) rotate(48) scale(188)">
+      <stop stop-color="#2DD4BF" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="old" x1="52" y1="76" x2="103" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67E8F9"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <linearGradient id="new" x1="200" y1="76" x2="149" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#FB923C"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#glow)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="54.5" stroke="#99F6E4" stroke-opacity=".24" stroke-width="3"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M103 76 59 128l44 52" stroke="url(#old)" stroke-width="18"/>
+    <path d="m153 76 44 52-44 52" stroke="url(#new)" stroke-width="18"/>
+    <path d="M108 128h40" stroke="#F8FAFC" stroke-width="8"/>
   </g>
-  <g fill="#7C7C82">
-    <circle cx="25.6" cy="13" r="2.3" />
-    <circle cx="25.6" cy="23" r="2.3" />
-  </g>
+  <circle cx="108" cy="128" r="8" fill="#F8FAFC"/>
+  <circle cx="148" cy="128" r="8" fill="#F8FAFC"/>
 </svg>

@@ -12,7 +12,7 @@ import {
 import { bootHost, shutdown } from './lib/host.mjs'
 import { assert, test, report } from './lib/harness.mjs'
 
-const leaseLabel = 'dsh-ops: registry publication lease'
+const leaseLabel = 'dsh-ops-compat: registry publication lease'
 const tick = () => new Promise(resolve => setImmediate(resolve))
 const refusal = () => new Error('session append cannot reenter while another append is being published')
 const definition = name => ({ name, description: name, parameters: { type: 'object', properties: {} },

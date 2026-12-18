@@ -129,7 +129,7 @@ async function main() {
     proxy,
     packages: describePackages(options.platform, options.arch, options.dist, options.backend),
   }
-  console.log(`dsh-ops platform packages: ${options.command} -> ${options.dist}`)
+  console.log(`dsh-ops-compat platform packages: ${options.command} -> ${options.dist}`)
   console.log(`target ${options.platform}-${options.arch}`
     + (proxy === undefined ? ' (no proxy)' : ` (proxy http://${proxy.host}:${proxy.port})`))
   console.log(`platform packages: ${context.packages.map((pkg) => `${pkg.name}@${pkg.version}`).join(', ')}`)

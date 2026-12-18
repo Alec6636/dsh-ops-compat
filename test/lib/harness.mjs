@@ -38,7 +38,7 @@ const allowedRoot = runnerRoot === '' ? tmpdir() : runnerRoot
 if (resolvedHome === '' || !isInside(allowedRoot, resolvedHome) || isInside(PACKAGE_ROOT, resolvedHome)
   || (runnerRoot !== '' && isInside(PACKAGE_ROOT, runnerRoot))) {
   console.error(
-    'dsh-ops test: refusing to run with DSH_HOME outside the dedicated test root (or the temporary '
+    'dsh-ops-compat test: refusing to run with DSH_HOME outside the dedicated test root (or the temporary '
     + `directory) or inside the checkout (${home === '' ? 'unset' : home}). A fixture root inside the `
     + "checkout resolves packages from the checkout's own node_modules and inherits its ACL; the "
     + "suite would answer a different question depending on the caller's TEMP. Run the suites through "
@@ -193,7 +193,7 @@ export const SUITE_SKIPPED_EXIT = 77
  * @returns {never} does not return.
  */
 export function skipSuite(label, reason) {
-  console.log(`\ndsh-ops ${label}: skipped (${reason})`)
+  console.log(`\ndsh-ops-compat ${label}: skipped (${reason})`)
   process.exit(SUITE_SKIPPED_EXIT)
 }
 
@@ -210,13 +210,13 @@ export function skipSuite(label, reason) {
 export function report(label) {
   console.log(
     failures === 0
-      ? `\ndsh-ops ${label}: all ${names.length} checks passed`
-      : `\ndsh-ops ${label}: ${failures} of ${names.length} check(s) failed`,
+      ? `\ndsh-ops-compat ${label}: all ${names.length} checks passed`
+      : `\ndsh-ops-compat ${label}: ${failures} of ${names.length} check(s) failed`,
   )
   process.exitCode = failures === 0 ? 0 : 1
   process.once('beforeExit', () => process.exit(failures === 0 ? 0 : 1))
   REAL_TIMERS.setTimeout(() => {
-    console.error(`dsh-ops ${label}: did not terminate after report(); forcing exit (leaked handle?)`)
+    console.error(`dsh-ops-compat ${label}: did not terminate after report(); forcing exit (leaked handle?)`)
     process.exit(1)
   }, 5_000).unref?.()
 }

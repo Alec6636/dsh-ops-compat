@@ -13,7 +13,7 @@
  *   reads the pair back out of them.
  * - **`PSModulePath`.** The ordering rule lives in `bench/lib/env.mjs`: a Core module root
  *   that really ships `Microsoft.PowerShell.Security` ahead of the in-box 5.1 directory makes
- *   dsh-ops' workspace bootstrap die in `Get-Acl`, so every candidate-side `pwsh` / `bash` /
+ *   dsh-ops-compat' workspace bootstrap die in `Get-Acl`, so every candidate-side `pwsh` / `bash` /
  *   `run_code` call fails before the model's command runs. The value is Windows-shaped on any
  *   host, so the `';'` delimiter default and `path.win32` joiner are the whole portability
  *   story and are deliberately not replaced with `path.delimiter`/`path.join`.
@@ -190,7 +190,7 @@ export function inspectPermissions({ requested, base = null, cand = null, force 
  * The ordering rule and its `';'`-delimited, `path.win32`-joined shape belong to
  * `bench/lib/env.mjs`; this only turns its answer into an operator-facing warning. The fix
  * is a fresh `cmd.exe` because the poison is inherited: a PowerShell 7 session prepends its
- * own module root before dsh-ops is ever started, and no edit made from inside this process
+ * own module root before dsh-ops-compat is ever started, and no edit made from inside this process
  * can put the in-box 5.1 directory back in front.
  * @param {object} [probe] - what to inspect.
  * @param {string} [probe.modulePath] - the `PSModulePath` value (undefined or empty is clean).
@@ -204,7 +204,7 @@ export function inspectModulePath({ modulePath, windows, isDirectory } = {}) {
   if (!poison) return null
   return {
     entry: poison,
-    warning: `PSModulePath puts ${poison} ahead of the in-box Windows PowerShell 5.1 module directory: dsh-ops' workspace bootstrap then dies in Get-Acl, so every candidate-side pwsh / bash / run_code call fails before the model's command runs. Fix: open a fresh cmd.exe window — cmd.exe inherits the machine's own PSModulePath, while a PowerShell 7 session has already prepended its Core module root — and run this command there.`,
+    warning: `PSModulePath puts ${poison} ahead of the in-box Windows PowerShell 5.1 module directory: dsh-ops-compat' workspace bootstrap then dies in Get-Acl, so every candidate-side pwsh / bash / run_code call fails before the model's command runs. Fix: open a fresh cmd.exe window — cmd.exe inherits the machine's own PSModulePath, while a PowerShell 7 session has already prepended its Core module root — and run this command there.`,
   }
 }
 

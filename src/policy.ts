@@ -119,5 +119,5 @@ export function hostShellEnforcement({ shellPolicy }: { shellPolicy?: string }) 
 }
 export function hostShellRefusal({ toolName, denied }: { toolName: string, denied: ReadonlySet<string> }) {
   if (!denied.has(toolName)) return undefined
-  return { kind: 'deny', reason: `Host tool ${toolName} is disabled by dsh-ops shellPolicy. Use an available file tool for file operations; otherwise request an operator policy change.` }
+  return { kind: 'deny', reason: `Host tool ${toolName} is disabled by dsh-ops-compat shellPolicy. Use an available file tool for file operations; otherwise request an operator policy change.` }
 }

@@ -5,8 +5,8 @@ import { acquire } from '../lib/publication/registrar.js'
 import { bootHost, shutdown } from './lib/host.mjs'
 import { assert, test, report } from './lib/harness.mjs'
 
-const leaseLabel = 'dsh-ops: registry publication lease'
-const queueLabel = 'dsh-ops: registry refusal queue'
+const leaseLabel = 'dsh-ops-compat: registry publication lease'
+const queueLabel = 'dsh-ops-compat: registry refusal queue'
 const tick = () => new Promise(resolve => setImmediate(resolve))
 const refusal = () => new Error('session append cannot reenter while another append is being published')
 const contains = (error, target) => error === target || error instanceof AggregateError && error.errors.some(item => contains(item, target))

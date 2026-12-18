@@ -83,7 +83,7 @@ export function mountSurfaceLock(agent: Agent, keep: () => Iterable<string>, war
   let disposed = false
   let lastNotice: string | undefined
   const notice = (reason: string): void => {
-    if (lastNotice !== reason) warn(`dsh-ops: PTC surface lock ${reason}`)
+    if (lastNotice !== reason) warn(`dsh-ops-compat: PTC surface lock ${reason}`)
     lastNotice = reason
   }
   const release = (): boolean => {
@@ -140,7 +140,7 @@ export function mountSurfaceLock(agent: Agent, keep: () => Iterable<string>, war
       installed = signature
       report?.(deny)
     } catch (error) {
-      warn('dsh-ops: PTC surface lock was not installed (' + (error instanceof Error ? error.message : String(error)) + '); every profile tool stays visible')
+      warn('dsh-ops-compat: PTC surface lock was not installed (' + (error instanceof Error ? error.message : String(error)) + '); every profile tool stays visible')
     }
   }
   apply()

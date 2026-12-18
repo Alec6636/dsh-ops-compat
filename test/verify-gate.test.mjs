@@ -24,7 +24,7 @@ cp.spawn = (command, args, options) => {
     const headers = ['alpha3-tools-compat', 'alpha3-publication-compat']
       .filter(name => name !== process.env.GATE_ARTIFACT_FAILURE)
       .map(name => '=== ' + name + '.test.mjs (0.10s)');
-    output = ['dsh-ops test: ${count} suites, 4 worker(s)', ...headers, 'dsh-ops test: ${count} suite(s) passed'].join('\\n');
+    output = ['dsh-ops-compat test: ${count} suites, 4 worker(s)', ...headers, 'dsh-ops-compat test: ${count} suite(s) passed'].join('\\n');
     if (options.env.DSH_OPS_SUITE_TIMEOUT_MS !== '300000') code = 31;
   }
   if (args[0] === 'pack') fs.writeFileSync(path.join(args[args.indexOf('--pack-destination') + 1], 'fixture.tgz'), 'orchestration fixture');

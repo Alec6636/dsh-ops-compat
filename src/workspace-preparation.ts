@@ -59,7 +59,7 @@ export function classifyPreparationFailure(output: string, { root, script: file 
     return `PowerShell ConstrainedLanguage prevents the trusted workspace ACL preparation script from using required identity and DACL APIs; no ACL preparation was completed. Keep the host security policy enabled and ask its administrator for a supported preparation path. OPS has not changed the session permission mode. Output: ${tail}`
   }
   if (EXECUTION_POLICY.test(output)) {
-    return `PowerShell execution policy blocked dsh-ops's own preparation script ${file} even with -ExecutionPolicy Bypass, so the policy comes from Group Policy (MachinePolicy/UserPolicy). Ask an administrator, check \`powershell.exe -NoProfile -Command Get-ExecutionPolicy -List\`, or use danger-full-access for this session (it skips preparation). Output: ${tail}`
+    return `PowerShell execution policy blocked dsh-ops-compat's own preparation script ${file} even with -ExecutionPolicy Bypass, so the policy comes from Group Policy (MachinePolicy/UserPolicy). Ask an administrator, check \`powershell.exe -NoProfile -Command Get-ExecutionPolicy -List\`, or use danger-full-access for this session (it skips preparation). Output: ${tail}`
   }
   if (OWNER_MISMATCH.test(output)) {
     const reason = output.split(/\r?\n/).map(line => line.trim()).find(line => OWNER_MISMATCH.test(line)) ?? tail
@@ -108,7 +108,7 @@ export function preparationEnvironment(source: NodeJS.ProcessEnv = process.env) 
 export function preparationSpawnSpec(root: string): { executable: string; args: string[]; options: SpawnOptionsWithStdioTuple<StdioNull, StdioPipe, StdioPipe> } {
   const windows = process.env.SystemRoot ?? 'C:\\Windows'
   const home = process.env.DSH_HOME ?? path.join(os.homedir(), '.dsh')
-  const backups = path.join(home, 'dsh-ops/acl-backups')
+  const backups = path.join(home, 'dsh-ops-compat/acl-backups')
   return {
     executable: path.join(windows, 'System32/WindowsPowerShell/v1.0/powershell.exe'),
     // Our own trusted bootstrap: execution policy is no security boundary for it, and the Windows
@@ -119,7 +119,7 @@ export function preparationSpawnSpec(root: string): { executable: string; args: 
 }
 export function runPreparation(root: string, { executable, args, timeoutMs = PREPARATION_TIMEOUT_MS }: { executable?: string; args?: string[]; timeoutMs?: number } = {}): Promise<void> {
   const home = process.env.DSH_HOME ?? path.join(os.homedir(), '.dsh')
-  const backups = path.join(home, 'dsh-ops/acl-backups')
+  const backups = path.join(home, 'dsh-ops-compat/acl-backups')
   const spec = preparationSpawnSpec(root)
   executable ??= spec.executable
   args ??= spec.args

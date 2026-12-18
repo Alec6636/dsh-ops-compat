@@ -3,7 +3,7 @@
  *
  * The registry is data, not policy: it names each resource family, where it
  * lives, who owns it, which category it belongs to and which cleanup entry (if
- * any) may reclaim it. `dsh-ops disk status` measures it read-only; this module
+ * any) may reclaim it. `dsh-ops-compat disk status` measures it read-only; this module
  * never creates, deletes or renames anything.
  *
  * Ids R1-R13 follow the cross-cutting report on issue #714
@@ -248,7 +248,7 @@ export const RESOURCES: readonly ResourceSpec[] = Object.freeze([
   },
   {
     id: 'R8', name: 'bash-ipc-generations', category: 'renewable', owner: 'dsh-ops-compat',
-    action: 'explicit-command', cleanupEntry: 'dsh-ops bash-runtime clean-cache --yes --all-hosts-stopped',
+    action: 'explicit-command', cleanupEntry: 'dsh-ops-compat bash-runtime clean-cache --yes --all-hosts-stopped',
     description: 'Private confined-Bash runtime generations under the DSH home.',
     blocked: {
       reason: 'current-generation-unknown',
@@ -261,11 +261,11 @@ export const RESOURCES: readonly ResourceSpec[] = Object.freeze([
   },
   {
     id: 'R9', name: 'installed-shells', category: 'renewable', owner: 'dsh-ops-compat',
-    action: 'explicit-command', cleanupEntry: 'dsh-ops bash-runtime remove --yes',
+    action: 'explicit-command', cleanupEntry: 'dsh-ops-compat bash-runtime remove --yes',
     description: 'Receipt-owned shell payloads provisioned under the DSH home.',
     blocked: {
       reason: 'explicit-operator-command',
-      evidence: 'remove only the receipt-owned copies listed by dsh-ops bash-runtime remove --dry-run',
+      evidence: 'remove only the receipt-owned copies listed by dsh-ops-compat bash-runtime remove --dry-run',
     },
     resolve: (ctx: DiskContext) => {
       const managed = path.join(ctx.home, 'dsh-ops-compat')
@@ -311,7 +311,7 @@ export const RESOURCES: readonly ResourceSpec[] = Object.freeze([
   {
     id: 'R12', name: 'review-probe-scratch', category: 'renewable', owner: 'dsh-ops-compat',
     action: 'report-only', cleanupEntry: null,
-    description: 'Isolated merge-probe repositories of dsh-ops review snapshot.',
+description: 'Isolated merge-probe repositories of dsh-ops-compat review snapshot.',
     blocked: {
       reason: 'owner-process-unknown',
       evidence: 'the probe removes its scratch in finally; a crash leaves no ownership receipt',

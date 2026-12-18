@@ -28,9 +28,9 @@ await test('planning is idempotent and preserves foreign rows plus inherited com
   assert.deepEqual(parse(plan.text).find(row => row.id === 'dsh-ops-compat').config.discovery, { maxResults: 7, required: true, enabled: true })
   assert.equal(parse(plan.text).find(row => row.id === 'dsh-ops-compat').config.cordis.enabled, true)
   assert.equal(planSwitchPatch(plan.text, switches, { composed }).changed, false)
-  assert.throws(() => planSwitchPatch('- id: dsh-ops\n  config:\n    ptc: {enabled: false}\n', { 'ptc': { enabled: true } }), /force/)
-  assert.equal(parse(planSwitchPatch('- id: dsh-ops\n  config:\n    ptc: {enabled: false}\n', { 'ptc': { enabled: true } }, { force: true }).text)[0].config.ptc.enabled, true)
-  assert.throws(() => planSwitchPatch('- id: dsh-ops\n- id: dsh-ops\n', { 'ptc': { enabled: true } }), /Duplicate/)
+  assert.throws(() => planSwitchPatch('- id: dsh-ops-compat\n  config:\n    ptc: {enabled: false}\n', { 'ptc': { enabled: true } }), /force/)
+  assert.equal(parse(planSwitchPatch('- id: dsh-ops-compat\n  config:\n    ptc: {enabled: false}\n', { 'ptc': { enabled: true } }, { force: true }).text)[0].config.ptc.enabled, true)
+  assert.throws(() => planSwitchPatch('- id: dsh-ops-compat\n- id: dsh-ops-compat\n', { 'ptc': { enabled: true } }), /Duplicate/)
 })
 
 await test('setup accepts switches in dry-run without launching a host or editing either profile', async () => {
@@ -89,7 +89,7 @@ await test('dynamic and non-mapping configuration is refused before candidate pl
 
 await test('panel and discovery activation respect section flags and explicit overrides', () => {
   for (const [name, key] of [['panel', 'capture'], ['discovery', 'enabled']]) {
-    const before = '- id: dsh-ops\n  config:\n    ' + name + ': ' + JSON.stringify({ enabled: false, [key]: false, custom: 700 }) + '\n'
+    const before = '- id: dsh-ops-compat\n  config:\n    ' + name + ': ' + JSON.stringify({ enabled: false, [key]: false, custom: 700 }) + '\n'
     assert.equal(switchesFromDump(before)[name].enabled, false)
     assert.throws(() => planSwitchPatch(before, { [name]: { enabled: true } }), /force/)
     const plan = planSwitchPatch(before, { [name]: { enabled: true } }, { force: true })
@@ -102,9 +102,9 @@ await test('panel and discovery activation respect section flags and explicit ov
 await test('unevaluated and malformed activation config remains unknown in archived facts', () => {
   for (const name of ['panel', 'discovery']) {
     for (const config of ['!!js dynamic()', '[]', 'false']) {
-      assert.equal(switchesFromDump('- id: dsh-ops\n  config: { ' + name + ': ' + config + ' }\n')[name].enabled, null)
+      assert.equal(switchesFromDump('- id: dsh-ops-compat\n  config: { ' + name + ': ' + config + ' }\n')[name].enabled, null)
     }
-    assert.equal(switchesFromDump('- id: dsh-ops\n  disabled: true\n  config: !!js dynamic()\n')[name].enabled, false)
+    assert.equal(switchesFromDump('- id: dsh-ops-compat\n  disabled: true\n  config: !!js dynamic()\n')[name].enabled, false)
   }
 })
 

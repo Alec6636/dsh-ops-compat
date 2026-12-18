@@ -3,7 +3,7 @@
  * Keeps `presets/ops-ptc.patch.yml` in step with the official PTC agent preset
  * shipped by `@deepseek-ai/dsh-web-app`.
  *
- * WHY GENERATED. dsh-ops only enhances presets the host already declares, so
+ * WHY GENERATED. dsh-ops-compat only enhances presets the host already declares, so
  * the `ops-ptc` row is a patch fragment of its own. A hand copy would duplicate
  * ~130 lines of upstream policy (the whole plugin list) and start rotting the
  * first time the host changes its PTC preset. Upstream stays the source of
@@ -68,7 +68,7 @@ export const DEFAULT_OUT = path.join(ROOT, FRAGMENT_PATH)
 export const ROW_ID = 'preset-ops-ptc'
 export const PRESET_ID = 'ops-ptc'
 export const PRESET_NAME = 'OPS (PTC)'
-export const PRESET_DESCRIPTION = '代码驱动的 PTC 工具面，由 dsh-ops 的 ops_* 工具扩展。'
+export const PRESET_DESCRIPTION = '代码驱动的 PTC 工具面，由 dsh-ops-compat 的 ops_* 工具扩展。'
 export const PRESET_ORDER = 6
 
 /** Plugin the declaration row instantiates. */

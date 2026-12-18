@@ -15,7 +15,7 @@ const active = () => new AbortController().signal
 const fixture = label => { const home = path.join(TEST_HOME, label); fs.mkdirSync(home, { recursive: true }); return { DSH_HOME: home } }
 const success = async () => ({ started: true, exitCode: 0, signal: null })
 function managed(env, version, owned = true) {
-  const directory = path.join(env.DSH_HOME, 'dsh-ops/shells/bash', version)
+  const directory = path.join(env.DSH_HOME, 'dsh-ops-compat/shells/bash', version)
   fs.mkdirSync(path.join(directory, 'bin'), { recursive: true })
   fs.writeFileSync(path.join(directory, 'bin/bash.exe'), 'fixture')
   if (owned) fs.writeFileSync(path.join(directory, '.provisioned.json'), JSON.stringify({ schemaVersion: 1, name: 'bash', version, sha256: 'a'.repeat(64) }))

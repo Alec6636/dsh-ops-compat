@@ -60,7 +60,7 @@ const HTML_TEMPLATE = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>dsh-ops panel · 读 JSON 的查看器</title>
+<title>dsh-ops-compat panel · 读 JSON 的查看器</title>
 <style>
 :root{--bg:#10131a;--card:#171b23;--fg:#e7eaf0;--dim:#98a2b3;--line:#262c38;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--accent:#58a6ff}
 *{box-sizing:border-box}
@@ -91,7 +91,7 @@ footer{padding:12px 16px 28px;border-top:1px solid var(--line);font-size:12.5px}
 </head>
 <body>
 <header>
-  <h1>dsh-ops panel <span class="dim">· 读 JSON 的查看器(不内联数据)</span></h1>
+  <h1>dsh-ops-compat panel <span class="dim">· 读 JSON 的查看器(不内联数据)</span></h1>
   <div class="dim mono">数据源:__DATA_FILE__(同目录,只读)</div>
   <div class="controls"><label><input type="checkbox" id="plain"> 纯文本模式</label>
     <button type="button" id="reload">重新读取</button><span class="dim" id="status">正在读取 __DATA_FILE__ …</span></div>

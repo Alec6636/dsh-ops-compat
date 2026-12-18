@@ -137,7 +137,7 @@ function listen(ctx, event, handler) {
   return () => { if (!active) return; active = false; if (typeof stop === 'function') stop() }
 }
 
-console.log(`dsh-ops probe-isolation-v0.3: @deepseek-ai/dsh-tools=${HOST_VERSION}; async admission cancellation has no equivalent (recorded, not faked)`)
+console.log(`dsh-ops-compat probe-isolation-v0.3: @deepseek-ai/dsh-tools=${HOST_VERSION}; async admission cancellation has no equivalent (recorded, not faked)`)
 
 await test(`v0.3 ${HOST_VERSION}: ToolStep.capture is synchronous, resolve is absent and no admission promise exists`, async () => {
   const { ctx } = await bootHost({ toolsMode: 'native' })

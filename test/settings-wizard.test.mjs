@@ -230,7 +230,7 @@ await test('a symlinked directory cannot carry the write outside the DSH home', 
   const home = path.join(root, 'home')
   const outside = path.join(root, 'outside')
   fs.mkdirSync(home, { recursive: true }); fs.mkdirSync(outside, { recursive: true })
-  fs.symlinkSync(outside, path.join(home, 'nested'), 'dir')
+  fs.symlinkSync(outside, path.join(home, 'nested'), process.platform === 'win32' ? 'junction' : 'dir')
   const llm = model([{ type: 'text-delta', text: answer() }, { type: 'finish', reason: { kind: 'stop' } }])
   const wizard = new WizardActions({ context: { get: () => undefined }, env: { DSH_HOME: home },
     config: () => ({ 'ops-ptc': { toolIndexFile: 'nested/ops-tools.json' } }), llm: () => llm, tools: () => tools('webctl_tools', 'office_tools') })

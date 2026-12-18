@@ -220,7 +220,7 @@ function verifyExecutionTreeForReclaim(target: string): void {
 
 /** The reserved prepared namespace owns partial trees as well as obsolete versions. */
 function preparedItems(home: string): CacheItem[] {
-  const current = path.resolve(home, 'dsh-ops/shells/niubash-prepared', NIUBASH_MANIFEST_SHA256)
+  const current = path.resolve(home, 'dsh-ops-compat/shells/niubash-prepared', NIUBASH_MANIFEST_SHA256)
   return preparedNiubashEntries(current).map(target => ({
     kind: 'exec-tree', path: target, ...treeUsage(target),
     evidence: 'prepared-cache-namespace', decision: 'reclaimable',
@@ -437,7 +437,7 @@ export function cacheReclaim({
         }
       } catch (error) {
         result.errors += 1
-        log('dsh-ops: the Bash IPC cleanup failed: ' + errorMessage(error))
+        log('dsh-ops-compat: the Bash IPC cleanup failed: ' + errorMessage(error))
       }
     }
   }
@@ -453,7 +453,7 @@ export function formatCacheItem(item: CacheItem): string {
 }
 
 /**
- * "dsh-ops cache": report what OPS can reproduce on disk, and with --yes reclaim it.
+ * "dsh-ops-compat cache": report what OPS can reproduce on disk, and with --yes reclaim it.
  * @param action - "status" or "reclaim".
  * @param options - the CLI flags.
  * @returns the exit code: 0 success or preview, 1 a deletion failed, 2 a safety refusal.
@@ -469,7 +469,7 @@ export function commandCache(action: string, {
   }
   const apply = action === 'reclaim' && yes && !dryRun
   if (apply && !allHostsStopped) {
-    console.error('dsh-ops: stop every OPS host and Bash job, then confirm with --yes --all-hosts-stopped. No cache was changed.')
+    console.error('dsh-ops-compat: stop every OPS host and Bash job, then confirm with --yes --all-hosts-stopped. No cache was changed.')
     return 2
   }
   if (action === 'status' && yes) throw new Error('--yes applies to cache reclaim only.')
@@ -487,13 +487,13 @@ export function commandCache(action: string, {
     }, null, 2))
     return errors > 0 ? 1 : 0
   }
-  if (items.length === 0) console.log('dsh-ops cache: nothing to report')
+  if (items.length === 0) console.log('dsh-ops-compat cache: nothing to report')
   for (const item of items) console.log(formatCacheItem(item))
   console.log('')
   console.log('reclaimable: ' + (report.totals.reclaimableBytes / (1024 * 1024)).toFixed(1) + ' MiB; kept: '
     + (report.totals.keptBytes / (1024 * 1024)).toFixed(1) + ' MiB; unverified: '
     + (report.totals.unverifiedBytes / (1024 * 1024)).toFixed(1) + ' MiB')
-  if (!apply) console.log('Preview only. Reclaim after stopping all OPS hosts: dsh-ops cache reclaim --yes --all-hosts-stopped')
+  if (!apply) console.log('Preview only. Reclaim after stopping all OPS hosts: dsh-ops-compat cache reclaim --yes --all-hosts-stopped')
   else console.log('reclaimed: ' + (deletedBytes / (1024 * 1024)).toFixed(1) + ' MiB; failed entries: ' + errors)
   return errors > 0 ? 1 : 0
 }

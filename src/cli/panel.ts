@@ -1,5 +1,5 @@
 /**
- * `dsh-ops panel`: serve the shipped viewer and one capture directory on the
+ * `dsh-ops-compat panel`: serve the shipped viewer and one capture directory on the
  * loopback interface.
  *
  * The viewer itself stays a static page that inlines no data. Opening it from
@@ -105,7 +105,7 @@ export function inspectPanelDirectory(raw?: string): PanelDirectory {
   try {
     stat = fs.statSync(dir)
   } catch (error) {
-    throw new Error(`No panel capture directory at ${dir} (${errorMessage(error)}). Enable the dsh-ops/panel row and run a session in this workspace, or pass the capture directory explicitly: dsh-ops panel <dir>`)
+    throw new Error(`No panel capture directory at ${dir} (${errorMessage(error)}). Enable the panel feature and run a session in this workspace, or pass the capture directory explicitly: dsh-ops-compat panel <dir>`)
   }
   if (!stat.isDirectory()) throw new Error(`The panel capture path is not a directory: ${dir}`)
   const sessions: PanelSession[] = []
@@ -271,7 +271,7 @@ export async function listenPanel(server: http.Server, { host = PANEL_SERVE_HOST
 }
 
 /**
- * `dsh-ops panel`: print the loopback URL and serve until the process is stopped.
+ * `dsh-ops-compat panel`: print the loopback URL and serve until the process is stopped.
  * A directory without a report is still served: the page keeps its drag/select
  * flow, and the command says why it is empty instead of failing.
  * @param {PanelCommandOptions} [options] - directory and port.
@@ -280,10 +280,10 @@ export async function listenPanel(server: http.Server, { host = PANEL_SERVE_HOST
 export async function commandPanel({ dir, port }: PanelCommandOptions = {}): Promise<number> {
   const index = inspectPanelDirectory(dir)
   if (index.sessions.length === 0) {
-    console.log(`dsh-ops panel: no valid session report in ${index.dir} yet; serving the empty viewer. Enable capture and run a session, or drop a JSON onto the page.`)
+    console.log(`dsh-ops-compat panel: no valid session report in ${index.dir} yet; serving the empty viewer. Enable capture and run a session, or drop a JSON onto the page.`)
   }
   if (index.invalid.length > 0) {
-    console.log(`dsh-ops panel: skipped ${index.invalid.length} file(s) that are not panel documents: ${index.invalid.map(entry => entry.file).join(', ')}`)
+    console.log(`dsh-ops-compat panel: skipped ${index.invalid.length} file(s) that are not panel documents: ${index.invalid.map(entry => entry.file).join(', ')}`)
   }
   const server = createPanelServer({ dir: index.dir })
   let bound: number
@@ -293,7 +293,7 @@ export async function commandPanel({ dir, port }: PanelCommandOptions = {}): Pro
     server.close()
     throw new Error(`cannot listen on ${PANEL_SERVE_HOST}:${port ?? 0}: ${errorMessage(error)}`)
   }
-  console.log(`dsh-ops panel: serving ${index.dir}`)
+  console.log(`dsh-ops-compat panel: serving ${index.dir}`)
   console.log(index.latest === undefined ? 'Default session: (none yet)' : `Default session: ${index.latest.file}`)
   console.log(`  http://${PANEL_SERVE_HOST}:${bound}/`)
   console.log('Loopback only; reads the capture directory and writes nothing. Press Ctrl+C to stop.')

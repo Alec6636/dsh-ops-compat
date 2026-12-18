@@ -4,8 +4,8 @@ import type {} from '../adapter/dsh/types.js'
 import { useSyncExternalStore } from 'react'
 import { RUNTIME_REMOTE } from '../settings/runtime-contract.js'
 import type { BashSource, RuntimeAction, RuntimeRemote } from '../settings/runtime-contract.js'
-import { en, zh } from './locales.js'
 import type { Translator } from './locales.js'
+import { registerDshOpsLocales } from './locales-register.js'
 import { RowSettings } from './row-settings.js'
 import { DiagnosticsSection, hasStatus } from './detail.js'
 import { WizardCard } from './wizard.js'
@@ -41,7 +41,7 @@ const PLUGIN_LIST = 'pluginManager/listPlugins'
 export const name = 'dsh-ops-settings'
 export const inject = ['slots', 'locale', 'remote']
 export async function apply(ctx: Context): Promise<void> {
-  ctx.effect(() => ctx.locale.register('dshOps', { en, zh }), 'dsh-ops: settings dictionaries')
+  ctx.effect(() => registerDshOpsLocales(ctx.locale), 'dsh-ops-compat: settings dictionaries')
   // Reach the remote through the service object, not through `ctx.remote.*`: the
   // dotted property is traced and only readable from a context that injects that
   // service, which a render callback is not.
@@ -65,7 +65,7 @@ export async function apply(ctx: Context): Promise<void> {
   // The components already treat a thrown call as a reported failure, so the
   // fallback throws rather than inventing a remote error envelope.
   const reason = mounted === undefined
-    ? `dsh-ops: the opsSettings remote is unavailable${mountError === undefined ? '' : `: ${mountError}`}`
+    ? `dsh-ops-compat: the opsSettings remote is unavailable${mountError === undefined ? '' : `: ${mountError}`}`
     : ''
   const miss = async (): Promise<never> => { throw new Error(reason) }
   const api: RuntimeRemote = mounted ?? { snapshot: miss, plan: miss, select: miss, execute: miss, applyDefaultPreset: miss,
@@ -94,7 +94,7 @@ export async function apply(ctx: Context): Promise<void> {
       inner.effect(() => {
         publish(installer)
         return () => { if (plugins === installer) publish(undefined) }
-      }, 'dsh-ops: companion installer')
+      }, 'dsh-ops-compat: companion installer')
     })
     return () => { void fiber.dispose() }
   }
@@ -109,7 +109,7 @@ export async function apply(ctx: Context): Promise<void> {
   else {
     ctx.effect(() => access.whenAccess(PLUGIN_LIST, function* () {
       yield mountInstaller()
-    }), 'dsh-ops: companion installer access gate')
+    }), 'dsh-ops-compat: companion installer access gate')
   }
   function Configuration(props: SettingsProps) {
     return <RowSettings {...props} plugins={useSyncExternalStore(subscribe, snapshot, snapshot)} api={api} />

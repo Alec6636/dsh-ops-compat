@@ -298,7 +298,7 @@ export function assertToolDialect(tools: unknown): ToolsServiceCompat {
   if (candidate && (typeof candidate.registered === 'function' || typeof candidate.definitions === 'function'
     || typeof candidate.include === 'function' || typeof candidate.get === 'function')) return candidate
   throw new Error('The host tools service exposes neither the alpha.3 registry (registered/registrations/include) nor the '
-    + 'legacy definition API (definitions/executable/get); dsh-ops cannot publish tools on this host')
+    + 'legacy definition API (definitions/executable/get); dsh-ops-compat cannot publish tools on this host')
 }
 
 function asCompat(tools: unknown): ToolsServiceCompat | undefined {

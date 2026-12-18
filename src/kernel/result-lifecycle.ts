@@ -133,7 +133,7 @@ export async function retryDeferredResultCleanup(ctx: object & Pick<LifecycleHos
       const attempts = entry.attempts + 1
       if (attempts > MAX_DEFERRED_ATTEMPTS) {
         deferred.delete(root)
-        reportDeferred(ctx, `dsh-ops: deferred result-cache cleanup for ${root} gave up after ${attempts} attempts (${reason}); the record stays for operator review.`)
+        reportDeferred(ctx, `dsh-ops-compat: deferred result-cache cleanup for ${root} gave up after ${attempts} attempts (${reason}); the record stays for operator review.`)
       } else deferred.set(root, { ...entry, attempts, reason, nextAt: now + backoffMs(attempts) })
     }
   }
@@ -161,7 +161,7 @@ export function expireResultSession(ctx: object & Pick<LifecycleHost, 'logger'>,
             deferred.set(cleanup.root, { run: cleanup.run, attempts, reason, nextAt: Date.now() + backoffMs(attempts) })
           }
         }
-        reportDeferred(ctx, `dsh-ops: session result references expired; physical cache cleanup did not complete under current host authority (${reason}). Deferred cleanup is recorded and retried when this host regains write authority or at the next start-up sweep.`)
+        reportDeferred(ctx, `dsh-ops-compat: session result references expired; physical cache cleanup did not complete under current host authority (${reason}). Deferred cleanup is recorded and retried when this host regains write authority or at the next start-up sweep.`)
       }
     }
     entry.cleanup.clear(); state.sessions.delete(session)
@@ -192,5 +192,5 @@ export function mountResultLifecycle(ctx: LifecycleHost): void {
     await retryDeferredResultCleanup(ctx).catch(() => undefined)
     // Shutdown only reclaims roots this process created; the global sweep owns the rest.
     await Promise.resolve(runConfiguredResultCacheGc('owned')).catch(() => undefined)
-  }, 'dsh-ops: session result lifecycle')
+  }, 'dsh-ops-compat: session result lifecycle')
 }

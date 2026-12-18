@@ -32,7 +32,7 @@ export const name = 'dsh-ops-hide-official'
 const RUN_CODE = 'run_code'
 /** Cordis FiberState.ACTIVE: the fiber can register effects again after a restart. */
 const ACTIVE: Context['fiber']['state'] = 2
-const blocked = (detail: string): string => `READINESS_BLOCKED (EXECUTOR_UNAVAILABLE): dsh-ops hide-official cannot verify selected replacements: ${detail}. Restore the selected OPS tools, remove the selection from replaceTools, or disable the dsh-ops-hide-official row.`
+const blocked = (detail: string): string => `READINESS_BLOCKED (EXECUTOR_UNAVAILABLE): dsh-ops-compat hide-official cannot verify selected replacements: ${detail}. Restore the selected OPS tools, remove the selection from replaceTools, or disable the dsh-ops-hide-official row.`
 
 export function apply(root: Context, raw?: unknown): void {
   if (retiredLegacyRow(root, 'hide-official')) return
@@ -57,7 +57,7 @@ export function apply(root: Context, raw?: unknown): void {
       const pending = entry.lifts.splice(0)
       const failed = []
       for (const lift of pending) {
-        if (!safeDispose(lift, error => fail(`dsh-ops: restriction cleanup failed: ${message(error)}`), 'official-tool restriction')) failed.push(lift)
+        if (!safeDispose(lift, error => fail(`dsh-ops-compat: restriction cleanup failed: ${message(error)}`), 'official-tool restriction')) failed.push(lift)
       }
       entry.lifts.push(...failed)
       entry.cleanupError = failed.length > 0 ? 'host restriction cleanup failed; retrying before proceeding' : undefined
@@ -163,7 +163,7 @@ export function apply(root: Context, raw?: unknown): void {
                 entry.masked = false
                 entry.error = undefined
                 retry = true
-                const note = `dsh-ops: hide-official restriction for agent ${String((agent as { id?: unknown }).id ?? '<unknown>')} was not published: ${message(publicationLeaseError(lift))}; keeping official tools available`
+                const note = `dsh-ops-compat: hide-official restriction for agent ${String((agent as { id?: unknown }).id ?? '<unknown>')} was not published: ${message(publicationLeaseError(lift))}; keeping official tools available`
                 if (entry.warned !== note) { entry.warned = note; ctx.logger?.warn?.(note) }
                 continue
               }
@@ -225,7 +225,7 @@ export function apply(root: Context, raw?: unknown): void {
       const reason = refusal(exec)
       return reason ? { kind: 'deny', reason, info: { name: 'ReadinessError', code: 'READINESS_BLOCKED' } } : next()
     })
-    if (typeof tools.guard === 'function') ctx.effect(() => tools.guard!(refusal), 'dsh-ops: replacement surface guard')
+    if (typeof tools.guard === 'function') ctx.effect(() => tools.guard!(refusal), 'dsh-ops-compat: replacement surface guard')
     ctx.on('system-prompt/assemble', async (assembly, context, next) => {
       // Only this package's exact, short-lived inspection context may pass before
       // discovery publishes a selected replacement. Provider requests stay guarded.
@@ -290,7 +290,7 @@ export function apply(root: Context, raw?: unknown): void {
       stopped = true; mutating = true
       for (const entry of entries.values()) clear(entry)
       entries.clear()
-    }, 'dsh-ops: selected official-tool restrictions')
+    }, 'dsh-ops-compat: selected official-tool restrictions')
     for (const agent of ctx.get('agents')?.list?.() ?? []) attach(agent)
     if (apiError.length) fail(blocked(`missing host API: ${apiError.join(', ')}`))
   })

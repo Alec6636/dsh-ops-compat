@@ -1,4 +1,4 @@
-import type { OpsSdk, Outcome, StorageReference } from 'dsh-ops/ptc-sdk'
+import type { OpsSdk, Outcome, StorageReference } from 'dsh-ops-compat/ptc-sdk'
 
 declare const tools: OpsSdk
 async function read() {

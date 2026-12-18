@@ -43,7 +43,7 @@ export function applyResolvedMode(root: Context, config: ModeConfig, mode: ModeI
   const enabled = options.enabled !== false
   if (enabled) {
     const leave = joinMode(root, mode, config)
-    root.effect(() => leave, `dsh-ops: ${mode} consumer`)
+    root.effect(() => leave, `dsh-ops-compat: ${mode} consumer`)
   }
   const gate = modeGate(root, mode, config.batchingGuidance, config.batchingTelemetry, plan.typedDiscovery === true)
   // Standalone legacy mode rows leave discovery to their explicit discovery row.

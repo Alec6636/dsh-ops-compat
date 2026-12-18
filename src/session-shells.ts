@@ -158,7 +158,7 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
   if (!config.publishBashTool) return
   const bash = shells.bash
   if (!bash.available) {
-    ctx.logger?.warn?.(`dsh-ops: bash unavailable: ${bash.detail}`)
+    ctx.logger?.warn?.(`dsh-ops-compat: bash unavailable: ${bash.detail}`)
     return
   }
   const entries = new Map<Agent, Entry>()
@@ -187,7 +187,7 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
     try {
       withToolChange([entry.agent], () => entry.dispose?.())
     } catch (error) {
-      ctx.logger?.warn?.(`dsh-ops: bash tool teardown failed; continuing with the remaining sessions: ${errorMessage(error)}`)
+      ctx.logger?.warn?.(`dsh-ops-compat: bash tool teardown failed; continuing with the remaining sessions: ${errorMessage(error)}`)
     } finally {
       if (bashOwners.get(entry.agent)?.entry === entry) bashOwners.delete(entry.agent)
       entry.dispose = undefined
@@ -250,7 +250,7 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
       const failed = publicationLeaseState(dispose) === 'failed'
       clear(entry)
       if (failed) reportRejected(entry, attemptGeneration, definition, error)
-      else ctx.logger?.warn?.(`dsh-ops: bash publication cancelled for agent ${entry.agent.id}: ${errorMessage(error)}`)
+      else ctx.logger?.warn?.(`dsh-ops-compat: bash publication cancelled for agent ${entry.agent.id}: ${errorMessage(error)}`)
     }
     const state = publicationLeaseState(dispose)
     if (state === 'settled') { live(); return }
@@ -276,7 +276,7 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
    */
   const reportRejected = (entry: Entry, attemptGeneration: number, attempted: HostShellDefinition, error: unknown) => {
     entry.failed = attemptGeneration
-    ctx.logger?.warn?.(`dsh-ops: bash publication failed: ${errorMessage(error)}`)
+    ctx.logger?.warn?.(`dsh-ops-compat: bash publication failed: ${errorMessage(error)}`)
     // Re-registering keeps the session on the definition that last worked
     // (#30) — unless the registry refused this very name in this layer: the
     // identical retry used to pair a second failure with the first (#842).
@@ -286,7 +286,7 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
       if (!entry.ctx) return
       restore = register(entry, entry.ctx, entry.definition)
     } catch (restoreError) {
-      ctx.logger?.warn?.(`dsh-ops: bash restoration failed: ${errorMessage(restoreError)}`)
+      ctx.logger?.warn?.(`dsh-ops-compat: bash restoration failed: ${errorMessage(restoreError)}`)
       return
     }
     entry.dispose = restore
@@ -344,10 +344,10 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
           }, error => {
             if (entry.dispose !== dispose) return
             clear(entry)
-            ctx.logger?.warn?.(`dsh-ops: inherited bash restriction failed: ${errorMessage(error)}`)
+            ctx.logger?.warn?.(`dsh-ops-compat: inherited bash restriction failed: ${errorMessage(error)}`)
           })
         }
-        catch (error) { ctx.logger?.warn?.(`dsh-ops: inherited bash restriction failed: ${errorMessage(error)}`) }
+        catch (error) { ctx.logger?.warn?.(`dsh-ops-compat: inherited bash restriction failed: ${errorMessage(error)}`) }
       }
     }
   }
@@ -406,7 +406,7 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
     // allSettled: one failing detach must not leave the remaining sessions' bash layers published.
     await Promise.allSettled([...entries.keys()].map(detach))
     await Promise.allSettled(retiring)
-  }, 'dsh-ops: session bash layers')
+  }, 'dsh-ops-compat: session bash layers')
   ctx.on('agent/created', async ({ agent }) => {
     const entry = attach(agent)
     if (!entry) return
@@ -431,7 +431,7 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
       scheduleReconcile()
     }
   })
-  if (gate.watch) ctx.effect(() => gate.watch!(() => { void scheduleReconcile(true) }), 'dsh-ops: bash mode observer')
+  if (gate.watch) ctx.effect(() => gate.watch!(() => { void scheduleReconcile(true) }), 'dsh-ops-compat: bash mode observer')
   ctx.inject(['sandbox'], () => { scheduleReconcile() })
   ctx.inject(['jobs'], jobsCtx => {
     jobs = jobsCtx.get('jobs') as ShellJobs | undefined
@@ -441,7 +441,7 @@ export function mountSessionBash(ctx: Context, config: Pick<ResolvedConfig, 'pub
   ctx.inject(['sandboxPolicy', 'subprocess'], authorityCtx => {
     ready = true
     scheduleReconcile(true)
-    authorityCtx.effect(() => () => { ready = false; scheduleReconcile() }, 'dsh-ops: bash authority and executor')
+    authorityCtx.effect(() => () => { ready = false; scheduleReconcile() }, 'dsh-ops-compat: bash authority and executor')
   })
   for (const agent of ctx.get('agents')?.list?.() ?? []) attach(agent)
 }

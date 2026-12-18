@@ -45,7 +45,7 @@ export function mountJobWaitGuidance(ctx: Context, id: string, gate: ConsumerGat
         text: () => eligible(agent) ? JOB_WAIT_GUIDANCE : '' })
     } catch (error) {
       // Optional guidance cannot turn a successful command into a failed tool result.
-      ctx.logger?.warn?.('dsh-ops: job wait guidance unavailable:', error)
+      ctx.logger?.warn?.('dsh-ops-compat: job wait guidance unavailable:', error)
     }
     return decision
   })

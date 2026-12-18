@@ -30,7 +30,7 @@ export function mountConsumer(ctx: Context, plan: ConsumerPlan): void {
     const releaseSpillRetention = mountSpillRetention(spillRetentionConfig(core), {
       report: message => ctx.logger?.warn?.(message),
     })
-    ctx.effect(() => () => releaseSpillRetention(), 'dsh-ops: spill retention')
+    ctx.effect(() => () => releaseSpillRetention(), 'dsh-ops-compat: spill retention')
     if (process.platform === 'win32') mountWorkspacePreparation(ctx)
     const shells = resolveShells(core)
     // Resolved once at mount: a slot whose executor never resolved publishes no tool at all, so the
@@ -41,7 +41,7 @@ export function mountConsumer(ctx: Context, plan: ConsumerPlan): void {
     if (core.promptPolicy) ctx.inject(['tools', 'systemPrompt'], inner => {
       mountJobWaitGuidance(inner, plan.id, gate)
       let active = true
-      inner.effect(() => () => { active = false }, 'dsh-ops: Bash guidance lifetime')
+      inner.effect(() => () => { active = false }, 'dsh-ops-compat: Bash guidance lifetime')
       // Every consumer of this slot shares one extra-guidance block, so the notice and the normal
       // guidance must deliver it the same way: exactly once, whichever branch wins.
       const withExtra = (text: string): string => [text, core.extraGuidance.trim()].filter(Boolean).join('\n\n')
@@ -54,7 +54,7 @@ export function mountConsumer(ctx: Context, plan: ConsumerPlan): void {
       }
       inner.effect(() => inner.systemPrompt.section({ name: `${BASH_PROMPT_SECTION}:${plan.id}`, order: inner.systemPrompt.getSectionOrder('TOOL_BASH'), interpolate: false,
         text: context => renderShellGuidance(context.agent ?? context.scope as Agent),
-      }), 'dsh-ops: consumer Bash guidance')
+      }), 'dsh-ops-compat: consumer Bash guidance')
     })
   }
   if (plan.presentation === 'native') {

@@ -85,10 +85,10 @@ export function readRowConfig(file: string | undefined): Record<string, unknown>
   try {
     value = JSON.parse(text)
   } catch (error) {
-    throw new Error(`--config must hold one JSON object (the \`dsh-ops\` row's config): ${errorMessage(error)}`)
+    throw new Error(`--config must hold one JSON object (the \`dsh-ops-compat\` row's config): ${errorMessage(error)}`)
   }
   if (value === null || typeof value !== 'object' || Array.isArray(value)) {
-    throw new Error(`--config must hold one JSON object (the \`dsh-ops\` row's config), got ${typeof value}`)
+    throw new Error(`--config must hold one JSON object (the \`dsh-ops-compat\` row's config), got ${typeof value}`)
   }
   return value as Record<string, unknown>
 }

@@ -12,7 +12,7 @@ import {
 } from '../cli/niubash-payload.js'
 
 const UNAVAILABLE = 'EXECUTOR_UNAVAILABLE:'
-const unavailable = (detail: string): Error => new Error(`${UNAVAILABLE} Niubash payload is unusable: ${detail}. Restore the complete pinned v1.5.0 portable tree (dsh-ops provision-shells --bash); this is not a user authorization denial. Do not bypass confinement or fall back to another shell.`)
+const unavailable = (detail: string): Error => new Error(`${UNAVAILABLE} Niubash payload is unusable: ${detail}. Restore the complete pinned v1.5.0 portable tree (dsh-ops-compat provision-shells --bash); this is not a user authorization denial. Do not bypass confinement or fall back to another shell.`)
 const asUnavailable = (error: unknown): Error => error instanceof Error && error.message.startsWith(UNAVAILABLE)
   ? error : unavailable(error instanceof Error ? error.message : String(error))
 
@@ -23,7 +23,7 @@ export function isNiubashExecutable(file: string): boolean {
 
 export function niubashPreparedRoot(env: NodeJS.ProcessEnv = process.env): string {
   const home = env.DSH_HOME ?? path.join(os.homedir(), '.dsh')
-  return path.resolve(home, 'dsh-ops/shells/niubash-prepared', NIUBASH_MANIFEST_SHA256)
+  return path.resolve(home, 'dsh-ops-compat/shells/niubash-prepared', NIUBASH_MANIFEST_SHA256)
 }
 
 /** Mount-time selection: synchronous, read-only and content-free, so every mode may ask. */
@@ -112,8 +112,8 @@ export async function prepareNiubashVersion(source: string, target: string, { re
   } finally {
     if (file && retireOthers) reclaimPreparedNiubash(target)
     else {
-      if (scratch && fs.existsSync(scratch) && !retirePreparedNiubash(scratch)) console.error(`dsh-ops: could not retire Niubash preparation scratch ${scratch}`)
-      if (broken && !retirePreparedNiubash(broken)) console.error(`dsh-ops: could not retire damaged Niubash prepared version ${broken}`)
+      if (scratch && fs.existsSync(scratch) && !retirePreparedNiubash(scratch)) console.error(`dsh-ops-compat: could not retire Niubash preparation scratch ${scratch}`)
+      if (broken && !retirePreparedNiubash(broken)) console.error(`dsh-ops-compat: could not retire damaged Niubash prepared version ${broken}`)
     }
   }
 }

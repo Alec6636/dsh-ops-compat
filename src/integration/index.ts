@@ -21,9 +21,9 @@ export async function apply(ctx: Context, raw: unknown): Promise<void> {
 /** Internal resolved-plan entry: global gates suppress capabilities without revalidating saved intent. */
 export async function mountIntegration(ctx: Context, config: IntegrationConfig): Promise<void> {
   const binding = await joinIntegration(ctx, config)
-  ctx.effect(() => binding.dispose, 'dsh-ops: preset integration binding')
+  ctx.effect(() => binding.dispose, 'dsh-ops-compat: preset integration binding')
   let active = true
-  ctx.effect(() => () => { active = false }, 'dsh-ops: consumer lifetime')
+  ctx.effect(() => () => { active = false }, 'dsh-ops-compat: consumer lifetime')
   const gate = { allows: (agent: Parameters<typeof binding.allows>[0]) => active && binding.allows(agent), watch: binding.watch }
   mountDiagnostics(ctx, gate)
   if (config.enabled) mountConsumer(ctx, {

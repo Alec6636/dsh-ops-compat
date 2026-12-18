@@ -1,6 +1,6 @@
 {
   "name": "dsh-ops-compat",
-  "version": "0.6.0",
+  "version": "0.7.1",
   "publishConfig": {
     "access": "public"
   },
@@ -21,14 +21,14 @@
     "x64",
     "arm64"
   ],
-  "description": "Community compatibility fork of dsh-ops providing native file and PTC tools for DSH 0.2.2 through 0.3.0 on Windows x64, Linux x64 and macOS arm64/x64, with optional Windows Bash payload and host PowerShell integration.",
+  "description": "Community compatibility fork of dsh-ops for DSH 0.2.2 through 0.3.0, with native file and PTC tools; bundles the Windows x64 runtime and keeps PowerShell host-managed.",
   "icon": "./docs/assets/icon.png",
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "repository-tools",
-    "dsh-ops",
+    "dsh-ops-compat",
     "compatibility"
   ],
   "license": "MIT",
@@ -181,6 +181,7 @@
     "licenses",
     "README.md",
     "README.en.md",
+    "README.zh-HK.md",
     "docs/PROVENANCE.md",
     "docs/CHANGELOG.md",
     "runtime",

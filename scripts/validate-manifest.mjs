@@ -232,8 +232,8 @@ if (typeof patch === 'string' && fs.existsSync(path.join(PACKAGE_ROOT, patch))) 
     check(Array.isArray(document), 'the bundle patch is a list of loader patch entries')
     try {
       const composed = composeBundle([document])
-      check(composed.length === 1, 'the host composes the single dsh-ops row')
-    } catch (error) { check(false, 'the host composes the single dsh-ops row', String(error?.message ?? error)) }
+      check(composed.length === 1, 'the host composes the single dsh-ops-compat row')
+    } catch (error) { check(false, 'the host composes the single dsh-ops-compat row', String(error?.message ?? error)) }
     const rows = Array.isArray(document)
       ? document.flatMap((entry) => (Array.isArray(entry?.insert) ? entry.insert : []))
       : []
@@ -274,7 +274,7 @@ if (hostedNamespace === undefined) {
   )
   check(
     hostedNamespace.serverName === 'dsh-ops-compat',
-    'the native file namespace uses dsh-ops as its owner',
+    'the native file namespace uses dsh-ops-compat as its owner',
     `got ${JSON.stringify(hostedNamespace.serverName)}`,
   )
   check(

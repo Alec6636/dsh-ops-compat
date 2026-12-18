@@ -676,7 +676,7 @@ function relativePath(dir, file) {
   return path.relative(dir, file).split(path.sep).join('/')
 }
 
-/** The version of the dsh-ops checkout this module runs from. */
+/** The version of the dsh-ops-compat checkout this module runs from. */
 function benchVersion() {
   try {
     return JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')).version

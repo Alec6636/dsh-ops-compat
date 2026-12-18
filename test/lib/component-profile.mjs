@@ -8,7 +8,7 @@ import { bootHost } from './host.mjs'
 import { TEST_HOME, PACKAGE_ROOT, assert } from './harness.mjs'
 export function componentProfile(label, bundleText, patches = []) {
   const home = path.join(TEST_HOME, label), dir = path.join(home, 'profiles/fixture')
-  const packageDir = path.join(dir, 'node_modules/dsh-ops'), install = path.join(home, 'installation')
+  const packageDir = path.join(dir, 'node_modules/dsh-ops-compat'), install = path.join(home, 'installation')
   fs.mkdirSync(packageDir, { recursive: true }); fs.mkdirSync(install, { recursive: true })
   fs.copyFileSync(path.join(PACKAGE_ROOT, 'package.json'), path.join(packageDir, 'package.json'))
   fs.symlinkSync(path.join(PACKAGE_ROOT, 'lib'), path.join(packageDir, 'lib'), process.platform === 'win32' ? 'junction' : 'dir')

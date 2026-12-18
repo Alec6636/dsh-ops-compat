@@ -10,7 +10,7 @@
  *   recomputes system from the per-section bytes (the normalization is pinned
  *   by assertion) and proves a one-section change lands in system exactly once;
  * - wire: the outer tool schemas each provider request carries (`run_code`);
- * - history: the dsh-ops lesson and program-shape notices that entered session
+ * - history: the dsh-ops-compat lesson and program-shape notices that entered session
  *   history as user-role messages carrying the plugin source on the pre-step batch.
  *
  * The official read/glob/grep schemas are mounted for real (the same host
@@ -112,7 +112,7 @@ function deliveredSystem(messages) {
   return [...sections.values()].sort((a, b) => a.order - b.order).map(section => section.text).filter(Boolean).join('\n\n')
 }
 
-/** The dsh-ops guidance messages in one delivered request, classified and byte-counted. */
+/** The dsh-ops-compat guidance messages in one delivered request, classified and byte-counted. */
 function historyItemsOf(messages) {
   const items = []
   for (const message of messages) {

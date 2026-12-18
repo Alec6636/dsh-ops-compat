@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Reproducible isolated headless smoke for an installed dsh-ops package. */
+/** Reproducible isolated headless smoke for an installed dsh-ops-compat package. */
 import assert from "node:assert/strict"
 import { createHash, randomUUID } from "node:crypto"
 import { spawn } from "node:child_process"
@@ -19,7 +19,7 @@ const relative = path.relative(fs.realpathSync(os.tmpdir()), dshHome)
 assert.ok(relative && !relative.startsWith("..") && !path.isAbsolute(relative), "use a disposable DSH_HOME under the system temp directory")
 const profile = path.join(dshHome, "profiles", "headless", "node_modules", "dsh-ops-compat")
 const manifest = JSON.parse(fs.readFileSync(path.join(profile, "package.json"), "utf8"))
-assert.equal(manifest.version, "0.6.0")
+assert.equal(manifest.version, "0.7.1")
 assert.equal(manifest.engines.dsh, manifest.peerDependencies["@deepseek-ai/dsh"])
 const runtime = path.join(profile, "runtime", `${process.platform}-${process.arch}`)
 const receipt = JSON.parse(fs.readFileSync(path.join(runtime, "provenance.json"), "utf8"))

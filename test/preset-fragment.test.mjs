@@ -1,7 +1,7 @@
 /**
  * The ops-ptc preset fragment and the generator that keeps it honest.
  *
- * dsh-ops enhances presets the host already declares, so the ops-ptc preset is a
+ * dsh-ops-compat enhances presets the host already declares, so the ops-ptc preset is a
  * patch fragment of its own. The fragment is generated from the installed host
  * bundle; this suite proves the shipped bytes are the ones the generator would
  * produce, and that an unresolvable upstream fails loudly instead of pretending
@@ -54,7 +54,7 @@ await test('the selector shows a Chinese description under the unchanged preset 
   // The host renders config.name and config.description verbatim in the preset
   // selector, so these two strings are user-visible text. Pin the exact Chinese
   // sentence and keep the ASCII name, which must read the same in every locale.
-  const expectedDescription = '代码驱动的 PTC 工具面，由 dsh-ops 的 ops_* 工具扩展。'
+  const expectedDescription = '代码驱动的 PTC 工具面，由 dsh-ops-compat 的 ops_* 工具扩展。'
   assert.equal(PRESET_NAME, 'OPS (PTC)')
   assert.equal(PRESET_DESCRIPTION, expectedDescription)
   const { document } = parsePreset(text)

@@ -141,7 +141,18 @@ export async function runSuite(suite, { cwd, env = {}, timeoutMs, runRoot, paylo
     chunks.push(Buffer.from(`--- ${label} exceeded the ${Math.round(timeoutMs / 1000)}s suite deadline; stopping its owned process tree\n`))
     if (!child.pid) return
     if (process.platform === 'win32') {
-      spawnSync('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore', timeout: 10000 })
+      // A synchronous taskkill can block this runner indefinitely inside a
+      // non-interactive job. Ask Windows to stop the tree asynchronously, and
+      // always terminate the direct child ourselves so `close` settles even
+      // when taskkill is unavailable or stalls.
+      try {
+        const killer = spawn('taskkill.exe', ['/PID', String(child.pid), '/T', '/F'], {
+          stdio: 'ignore', windowsHide: true,
+        })
+        killer.once('error', () => {})
+        killer.unref()
+      } catch { /* the direct kill below still stops the suite */ }
+      try { child.kill('SIGKILL') } catch { /* close reports the surviving state */ }
     } else {
       try { process.kill(-child.pid, 'SIGKILL') } catch (error) {
         if (error.code !== 'ESRCH') chunks.push(Buffer.from(`${error}\n`))

@@ -13,7 +13,7 @@ Object.freeze(manifest.directories)
 export const NIUBASH_PIN = Object.freeze(manifest)
 export const NIUBASH_RECEIPT = 'provenance.json'
 export const NIUBASH_PACKAGE_PATH = 'runtime/win32-x64/niubash'
-export const NIUBASH_HOME_PATH = 'dsh-ops/shells/niubash'
+export const NIUBASH_HOME_PATH = 'dsh-ops-compat/shells/niubash'
 /** One message from an unknown throwable; this module stays inside the release module closure, so it
  * borrows no host-side helper. */
 const errorText = (error: unknown): string => (error instanceof Error && typeof error.message === 'string' ? error.message : String(error))
@@ -212,7 +212,7 @@ export function stageNiubashArchive(archive: string, target: string) {
       unsealDirectorySync(previous)
       fs.rmSync(previous, { recursive: true, force: true })
     } catch (error) {
-      console.error('dsh-ops: could not remove the previous Niubash tree ' + previous + ': ' + errorText(error))
+      console.error('dsh-ops-compat: could not remove the previous Niubash tree ' + previous + ': ' + errorText(error))
     }
   }
   return path.join(target, manifest.executable)
@@ -332,7 +332,7 @@ export function reclaimNiubashSiblings(target: string, {
         }
       }
       decisions.push({ action: 'reused', path: staged.path, bytes: staged.bytes })
-      log('dsh-ops: reused a complete staged Niubash tree as ' + target)
+      log('dsh-ops-compat: reused a complete staged Niubash tree as ' + target)
       continue
     }
     decisions.push(moveAsideAndRemove(staged.path, staged.bytes))
@@ -350,7 +350,7 @@ export function reclaimNiubashSiblings(target: string, {
         }
       }
       decisions.push({ action: 'restored', path: kept.path, bytes: kept.bytes })
-      log('dsh-ops: restored the previous Niubash tree to ' + target)
+      log('dsh-ops-compat: restored the previous Niubash tree to ' + target)
       continue
     }
     decisions.push(moveAsideAndRemove(kept.path, kept.bytes))

@@ -4,7 +4,7 @@ One-off measurement scripts for a specific reported performance issue. They are
 not part of the default gate, they are not shipped, and each one answers a single
 question that a shipped assertion cannot: "how much does this cost at N sessions".
 
-Run them from a dsh-ops checkout after `npm run build && npm run build:ptc`, with
+Run them from a dsh-ops-compat checkout after `npm run build && npm run build:ptc`, with
 `DSH_HOME` pointed at a temporary directory (the same rule the test suites have):
 
 ```console

@@ -146,7 +146,7 @@ function queueFor(ctx: Context): Queue {
             ++refusals
             const now = performance.now()
             if (now - lastWarning >= 1000) {
-              warn(`dsh-ops: registry publication deferred: ${REFUSAL}; ${refusals - reported - 1} earlier refusal(s) suppressed`)
+              warn(`dsh-ops-compat: registry publication deferred: ${REFUSAL}; ${refusals - reported - 1} earlier refusal(s) suppressed`)
               lastWarning = now; reported = refusals; ++warnings
             }
             arm()
@@ -156,11 +156,11 @@ function queueFor(ctx: Context): Queue {
           rejectAdmission(work, 'failed', error)
           // Configuration/readiness errors never enter the refusal retry loop.
           if (work === propagate) throw error
-          warn(`dsh-ops: deferred registry publication failed: ${publicationError(error)}`)
+          warn(`dsh-ops-compat: deferred registry publication failed: ${publicationError(error)}`)
         } finally { work.running = false }
       }
       if (!pending.size) {
-        if (refusals) warn(`dsh-ops: registry publication recovered after ${refusals} refusal(s) (${refusals - warnings} suppressed)`)
+        if (refusals) warn(`dsh-ops-compat: registry publication recovered after ${refusals} refusal(s) (${refusals - warnings} suppressed)`)
         level = 0; refusals = 0; reported = 0; warnings = 0; lastWarning = -Infinity
         if (stopped && queues.get(root) === queue) queues.delete(root)
       }
@@ -173,7 +173,7 @@ function queueFor(ctx: Context): Queue {
       owner.effect(() => () => {
         owners.delete(owner.fiber)
         if (!rootOwned && !owners.size) teardown()
-      }, 'dsh-ops: registry refusal queue')
+      }, 'dsh-ops-compat: registry refusal queue')
       // A new live fallback owner inherits the same queue and its owed withdrawals.
       if (publicationOwnerLive(owner)) stopped = false
     } catch (error) { owners.delete(owner.fiber); throw error }
@@ -205,7 +205,7 @@ function queueFor(ctx: Context): Queue {
   // `root.effect` from a plugin activation, which the native-tools row is. The
   // caller's own lifetime hook keeps the queue teardown reachable there.
   try {
-    try { root.effect(() => teardown, 'dsh-ops: registry refusal queue'); rootOwned = true }
+    try { root.effect(() => teardown, 'dsh-ops-compat: registry refusal queue'); rootOwned = true }
     catch { queue.retain(ctx) }
   } catch (error) { teardown(); throw error }
   return queue
@@ -232,7 +232,7 @@ export function publicationRegistration(ctx: Context, apply: () => (() => void))
   let queue: Queue
   try {
     queue = queueFor(ctx)
-    lifetime = ctx.effect(() => () => { work.wanted = false; queue.submit(work, true) }, 'dsh-ops: registry publication lease')
+    lifetime = ctx.effect(() => () => { work.wanted = false; queue.submit(work, true) }, 'dsh-ops-compat: registry publication lease')
   } catch (error) {
     if (!work.active() && inactiveEffect(error)) {
       cancel(work, 'Publication owner inactive before registration')

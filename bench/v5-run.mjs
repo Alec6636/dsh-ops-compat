@@ -5,10 +5,10 @@
  * Why this driver exists instead of `bench ab`: the host's one-shot headless
  * runner composes the host realm only — it refuses preset sessions by design
  * ("runs under agent preset … which the one-shot runner does not compose"), and
- * the dsh-ops plugin treats a registry-less host realm as Standard, so an
+ * the dsh-ops-compat plugin treats a registry-less host realm as Standard, so an
  * `ab` sweep would measure Standard and be invalid per #980. This driver reuses
  * the V1 isolated-entry composition (real AgentLoop + real PTC executor + real
- * staged worker + the shipped dsh-ops row) and replaces the scripted provider
+ * staged worker + the shipped dsh-ops-compat row) and replaces the scripted provider
  * with the real llm-pi-ai adapter, which the smoke probe proved end to end:
  * run_code-only surface, nested ops_* envelopes, per-step usage with cache
  * buckets.

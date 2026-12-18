@@ -1,206 +1,167 @@
 <p align="center">
-  <img src="docs/assets/readme/dsh-ops-header.svg" alt="dsh-ops header" width="640">
+  <img src="docs/assets/icon.png" alt="dsh-ops-compat icon" width="112" height="112">
+</p>
+
+<h1 align="center">dsh-ops-compat</h1>
+
+<p align="center">
+  <strong>English</strong> · <a href="README.md">简体中文</a> · <a href="README.zh-HK.md">繁體中文（香港）</a>
 </p>
 
 <p align="center">
-  <strong>English</strong> | <a href="README.md">中文</a>
+  <a href="https://www.npmjs.com/package/dsh-ops-compat"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-ops-compat?style=flat-square"></a>
+  <a href="https://www.npmjs.com/package/dsh-ops-compat"><img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-ops-compat?style=flat-square"></a>
+  <a href="https://opensource.org/licenses/MIT"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 
-<p align="center">
-  <a href="https://www.npmjs.com/package/dsh-ops-compat"><img alt="npm" src="https://img.shields.io/npm/v/dsh-ops-compat?style=flat-square&color=6c5ce7"></a>
-  <a href="https://www.npmjs.com/package/dsh-ops-compat"><img alt="npm downloads" src="https://img.shields.io/npm/dm/dsh-ops-compat?style=flat-square&color=4b6fff"></a>
-  <a href="https://github.com/Alec6636/dsh-ops-compat/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Alec6636/dsh-ops-compat?style=flat-square&color=eab308"></a>
-</p>
-
-# dsh-ops-compat
-
-> **Community compatibility fork of [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops) · `dsh-ops-compat` 0.6.0**
+> **A community compatibility fork of [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops), currently at `0.7.1`.**
 >
-> The package name, profile registration name and CLI name are all `dsh-ops-compat`; it can be installed alongside upstream `dsh-ops`. It keeps the same kernel: `ops_*` native file tools, PTC projection, preset modes, panels and Windows Bash support.
+> `dsh-ops-compat` is an independent project, not affiliated with or endorsed by the upstream
+> maintainers. It is published under a different package name and can be installed alongside the
+> upstream plugin. The fork keeps the same kernel and adds host-version compatibility, an original
+> package identity, Hong Kong Traditional Chinese UI copy and refreshed documentation.
 >
-> - **New host**: DSH `0.3.0-rc.3` verified on Windows x64 headless.
-> - **Older hosts**: DSH `0.2.2-rc.1` verified on Windows x64 headless, plus single-composition hosts without a preset registry.
-> - **Declared compatibility range**: `>=0.2.2-0 <0.2.3-0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.3.1-0`.
-> - This release fixes the `0.3.0-rc.3` headless case where the `agentPresets` service is mounted without a composed roster and the plugin previously published no OPS tools or prompts.
-> - Other operating systems, desktop GUI profiles and Web profiles were not covered by the local verification matrix; a declared version range is not a claim that every version was individually tested.
->
-> **Install**: use npm package `dsh-ops-compat`, or download the tarball from the [v0.6.0 Release](https://github.com/Alec6636/dsh-ops-compat/releases/tag/v0.6.0) and select it in the DSH plugin installer, or run `dsh plugin --profile <profile> add <absolute-path-to-tarball>`. The technical documentation below is inherited from upstream and may use `dsh-ops`; for this fork, use `dsh-ops-compat` as the package, registration and CLI name.
+> Starting with `0.7.1`, the plugin card, settings, CLI help and runtime messages identify the package as
+> `dsh-ops-compat`. The upstream name remains only in the license, provenance notes, historical changelog,
+> and internal compatibility keys required to load existing configurations.
 
-OPS adds bounded file and document tools to DSH. Native mode returns compact, line-numbered text;
-PTC code receives typed Outcome values from the same one-shot Rust worker. Host integration is
-strict TypeScript, compiled to the existing JavaScript package paths.
+## What it does
 
-Supported: Windows x64, Linux x64, and macOS 13+ on Apple Silicon or Intel
-(`darwin-arm64`, `darwin-x64`). See [macOS](docs/macos.md).
+`dsh-ops-compat` gives DSH a token-efficient tool layer without rewriting the host tool registry:
 
-> [!IMPORTANT]
-> This branch is the **0.5.0 candidate**, not a published release: configuration now uses one
-> `dsh-ops` row. Commands using `@latest` below select the published package; build and pack this
-> checkout to evaluate the candidate. See the [changelog](docs/CHANGELOG.md).
+- **Native file tools** (`ops_*`) provide 15 file/document tools and return compact, line-numbered text that models can read directly.
+- **Typed PTC tools** expose the same kernel as strict data contracts for code running in PTC.
+- **Optional Bash** (`ops_bash`) is published per preset and can be disabled without affecting file tools.
+- **Document readers** cover bounded CSV/TSV tables, DOCX main-body paragraphs and a restricted PDF
+  text layer. Binary DOC, OCR, general PDF rendering, web search and HTML crawling are not included.
+- **Preset-aware configuration** covers Minimal, Standard, PTC, OPS PTC and Cordis, plus explicitly
+  listed custom presets. Turning a feature off never widens permissions.
 
-- The single row enables the five built-in preset consumers: Standard and Cordis publish resident
-  Native file tools, PTC publishes typed APIs, and Minimal has no resident file baseline. OPS PTC is
-  the fifth enhanced preset, registered by the plugin at runtime (no plugin-manager preset row): it
-  keeps the PTC surface and delivers the English batch-call guidance from `prompts/batching-guidance.md`:
-  one lesson at session start, then short `additionalContexts` notices when a root `run_code` program
-  breaks the `bypass`/`plan`/`shape` shape categories (each latched once per turn), without touching the
-  system prompt and without blocking or rewriting the program. Native discovery and typed SDK loading are
-  independently configured.
-  Advanced selections activate in the owning agent's next provider request, never by executing a
-  discovery action. The default preset is never forced: the row's detail page carries one button that makes OPS (PTC)
-  the default for new sessions, once, and apply, remount and unload leave your own default alone. See
-  [presets](docs/presets.md).
-- The PTC SDK catalogue has 18 APIs: 15 file/document tools, batch, result references and its loader.
-  Only the configured resident or selected APIs are exposed. Native and PTC use separate outputs.
-- Discover bounded CSV/TSV, DOCX main-body paragraphs and a restricted PDF text layer. Binary DOC,
-  OCR, general PDF rendering, web search and HTML crawling are not implemented. Read the
-  [document-format limits](docs/native-kernel.md) before choosing a reader.
-- One native-switch configuration page controls built-in and explicitly listed custom consumers.
-  Global switches gate per-preset choices without losing saved intent. Residency, dynamic loading,
-  Bash, file replacement and Windows host-PowerShell hiding are independently controlled; panel
-  capture and TUI start off. Custom presets use the same assembler as built-ins, while unlisted
-  presets remain unchanged. Move legacy row overrides into the single row; the Compatibility row
-  is removed. See [settings](docs/configuration-reference.md) and [architecture](docs/internal-architecture.md).
-- Built-in preset consumers are enabled by default: on Windows the package embeds the pinned
-  **official Niubash 1.5.0 portable payload** and downloads no Git Bash optional package; the
-  settings page's **Bash executor** card switches between that payload and a Git Bash/MSYS
-  executable you scan or type in (saved as `bashPath`). Linux/macOS use the distribution's own
-  Bash, overridable with `config.bashPath`. `dsh-ops bash-runtime install` remains the path for
-  installing, repairing and selecting a managed copy. PowerShell stays host-managed; its upgrade
-  command previews the standard installation and requires `--yes` to execute.
+Native file tools are available on Windows, Linux and macOS source paths. The prebuilt worker in
+this npm release is `runtime/win32-x64/dsh-ops-worker.exe`; the verified platform for this release
+is Windows x64. See [docs/macos.md](docs/macos.md) for upstream's macOS notes.
 
-OPS publishes its own scoped tools and optional routing guidance; it does not rewrite the shared
-tool registry. Permissions and cancellation are checked per call. Windows restricted Bash retains
-its documented partial enforcement and runtime-compatibility limits.
+## DSH compatibility
 
-Historical token-saving claims are not evidence that this candidate meets its release gates.
-The name “ops” means general operations, not an operations/SRE product.
+| Host DSH version | Status |
+| --- | --- |
+| `0.2.2` through `0.3.0`, including `0.3.0-rc.5` | Declared peer range: `>=0.2.2-0 <0.2.3-0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.3.1-0` |
+| `0.2.2-rc.1` (older Windows x64 headless host) | Verified by the release host smoke check |
+| `0.3.0-rc.3` (newer Windows x64 headless host) | Verified by the release host smoke check |
+| `0.3.0-rc.5` | Accepted by the peer range; it was not separately live-tested because no public package was available at release time |
+| `0.3.1` and newer | Not declared; install only after checking the host API |
 
-## Install, update and uninstall
+A semver range is not proof that every host build and every deployment (headless, desktop, Web,
+TUI) behaves identically. `0.2.2` is the lowest declared host; servers without a composed preset
+registry fall back to the Standard compatibility path. Version differences and the exact tested
+matrix are recorded in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 
-### Official plugin marketplace
+Current hosts can select **繁體中文（香港） (`zh-HK`)** in DSH's language settings. The plugin adds the
+language entry and its own complete Traditional Chinese dictionary; its settings page and plugin
+detail use Hong Kong wording and the `zh` fallback for any host-owned text. Older hosts without the
+`addLanguage` API keep the original English and Simplified Chinese registration and continue to work.
 
-In the target DSH application's plugin marketplace, enter the npm package name **`dsh-ops`**, choose a custom registry and enter `https://mirrors.huaweicloud.com/repository/npm/`, install, then enable it. Installing through npmmirror is currently not recommended — it has bugs.
+## Install
 
-Of course, if you are sure you can reach the official npm registry, pick the official registry; if you are not sure, follow the steps above.
+### From the DSH plugin manager
 
-![Choose a custom registry in the plugin marketplace and enter the Huawei Cloud npm mirror](docs/assets/marketplace-huaweicloud-mirror.png)
+Search for the npm package **`dsh-ops-compat`** in the plugin manager, install it and enable the
+`dsh-ops-compat` row. No upstream `dsh-ops` package is required.
 
-### One-command npm installation
+### With the DSH CLI
 
-#### Installation
+Use the CLI bundled with your DSH application. For the desktop product, use its bundled CLI rather
+than a separate global installation:
 
 ```console
-npx --yes dsh-ops@latest install --profile desktop
-npx --yes dsh-ops@latest install --profile web
-npx --yes dsh-ops@latest install --profile tui
+dsh plugin --profile web add dsh-ops-compat
+dsh plugin --profile dsh-tui add dsh-ops-compat
+"<desktop installation>\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add dsh-ops-compat
 ```
 
-An explicit target profile is required. `tui` maps to the **dsh-TUI product's `dsh-tui` profile**, not the old `tui` directory. Initialize the target application first. This entry point delegates installation to the official DSH CLI rather than implementing a separate profile lock and rollback logic.
+Replace the profile name with your own non-reserved profile when needed. To install a local build,
+run `npm pack` and pass the absolute path of the resulting `.tgz` to `dsh plugin ... add`. Installing
+an unbuilt Git checkout or `git+https` URL is not a supported channel because it lacks the built
+`lib/` and staged worker runtime.
 
-Desktop must use the CLI bundled with the desktop application; the default auto-detected path is `%LOCALAPPDATA%\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd`. For another installation location, add `--dsh-cli "<installation>\resources\runtime\cli\bin\dsh.cmd"`. Web/TUI require an available DSH CLI, which can also be specified explicitly.
+After installation, reload the app when prompted; restart it if the old plugin code was already
+loaded. To remove it, use `dsh plugin --profile <profile> remove dsh-ops-compat`.
 
-Add `--dry-run` to an install or uninstall command to preview it. The preview resolves the CLI from its path or `PATH` (`PATHEXT` on Windows), checks the file, POSIX execute permission and any Node CLI entry point, and applies the same Windows command-script path checks as execution. A failed check returns a nonzero exit code. The preview prints the plan without starting the CLI or changing the profile. Success covers these static checks; it does not establish the program's identity, version, profile compatibility or eventual installation result.
+## Configure
 
-You can also use the official commands directly:
+The bundle contributes one row named `dsh-ops-compat`. Open its row page under **Plugins**:
+
+- **Bundle switches** gate Bash, host PowerShell hiding, official-tool replacement and dynamic tool
+  loading for every preset without erasing a preset's own saved choice.
+- **Preset sections** independently control resident OPS tools, dynamic loading, Bash and file
+  capabilities. Minimal keeps its terse prompt style and has no resident file baseline.
+- **OPS PTC** adds a PTC preset registered by the plugin. Its disclosure tier can start on-demand
+  (resident tools plus a loader) or publish the full permitted declaration immediately.
+- **Bash executor** selects the packaged Niubash payload by default, or an explicit Git Bash/MSYS
+  path saved as `bashPath`. The runtime card can install and remove the managed Niubash copy under
+  `DSH_HOME`; removing it requires stopped Bash jobs first.
+- **Default preset** is never forced. The status card has one explicit action that makes OPS (PTC)
+  the default for new sessions; remounting or restarting the plugin does not change your default.
+- **PowerShell stays host-managed.** Host hiding is optional. Installing or linking
+  `dsh-win-pwsh7` is a separate opt-in action on the status card.
+- **Tool catalog organizer** can draft tool names and routing descriptions with your configured
+  model. Sending candidates consumes model quota; saving changes uses no additional quota.
+
+Detailed configuration keys are documented in [docs/configuration-reference.md](docs/configuration-reference.md)
+and preset behavior in [docs/presets.md](docs/presets.md). Activity capture and the TUI link are off
+by default.
+
+## PTC and native projection
+
+Native mode and PTC are separate projections of the same Rust kernel. Native mode publishes compact
+text for the model; PTC publishes typed data for sandboxed code. The PTC SDK catalogue exposes 18
+APIs across file/document tools, batch execution, result references and the loader. Only configured
+resident or explicitly selected APIs are visible.
+
+The plugin publishes tools through its own scoped registry and does not replace shared host logic.
+Permissions, paths and cancellation are checked per call. Windows restricted Bash keeps the
+documented partial-enforcement boundaries; review [docs/troubleshooting.md](docs/troubleshooting.md)
+before relying on it in a confined profile. Architecture notes live in
+[docs/internal-architecture.md](docs/internal-architecture.md) and
+[docs/native-kernel.md](docs/native-kernel.md).
+
+## Build and verify from source
+
+Requirements: Node.js 22 or newer, npm, and Rust with the pinned toolchain for the native worker.
+Run commands from the repository root in PowerShell or a shell that resolves the Windows Node
+installation correctly.
 
 ```console
-dsh plugin --profile web add dsh-ops
-dsh plugin --profile dsh-tui add dsh-ops
-"<desktop installation>\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add dsh-ops
+npm ci --ignore-scripts
+npm run build                 # src/ -> lib/, bundles the browser half
+npm run typecheck
+node test/run.mjs locale-zh-hk
+node test/run.mjs settings-client
+npm run verify                # build + manifest validation + full suite
 ```
 
-A regular DSH CLI cannot manage the reserved `desktop` profile; do not confuse it with the desktop app's own entry point.
-
-Install the published registry package or a fully built and packed source tarball.
-Direct `git+https` installation and unbuilt source checkouts lack the complete runtime; see
-[installing from Git is not a supported channel](docs/upgrading.md#installing-from-git-is-not-a-supported-channel).
-
-#### Update
-
-dsh-ops 0.5.9 declares DSH `>=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.3.1-0`: versions and prereleases from `0.2.3-0` up to (but not including) `0.3.0-0`, plus every `0.3.0` prerelease and the stable release (including the new `0.3.0-rc.4`), but not versions before 0.2.3 or from 0.3.1 onward. A range assertion is not runtime validation of every version; see the bilingual host-integration notes for the exact tested headless versions and Cordis optional-peer boundary. See
-[host versions and display metadata](docs/usage.md#host-compatibility-and-display-metadata)
-for component icon exports, profile refresh and config/schema checks.
-
-Re-run the same `npx --yes dsh-ops@latest install --profile ...`, or use the official CLI `add dsh-ops@latest`. Reload when the app asks; restart the app when replacing code that is already loaded.
-
-#### Uninstall and status
+Build and stage the native worker when working on the Rust kernel:
 
 ```console
-npx --yes dsh-ops@latest status --profile desktop
-npx --yes dsh-ops@latest uninstall --profile desktop
+npm run build:ptc             # build + stage native/target output into runtime/<platform>
+cargo test --workspace --locked --manifest-path native/Cargo.toml
 ```
 
-Replace `desktop` with `web` or `tui` as needed. You can also uninstall from the marketplace, or run the official `dsh plugin --profile ... remove dsh-ops`. Profile uninstall removes plugin dependency references, including the optional Windows Bash payload. Remove separately provisioned Bash with `dsh-ops bash-runtime remove --yes`; this does not delete the system shell, copies in other profiles, or the package manager's shared cache.
+Packaging runs `bin/prepack.mjs`, which rebuilds the host half and checks the staged Niubash payload.
+`npm pack` produces the publishable tarball. The repository's internal developer notes under
+`docs/` are inherited upstream references and are not required to install or operate the plugin.
 
-Old files explicitly provisioned by earlier versions under `<DSH_HOME>/dsh-ops/` (provisioned shells, and the FastCtx runtime earlier versions could provision) need separate cleanup: `npx --yes dsh-ops@latest uninstall --yes`. The `~/.fastctx/` state left by the removed background component is not deleted by default; add `--purge-fastctx` when needed.
+## Provenance, license and disclaimer
 
-The former `dsh-ops/background` component (FastCtx background jobs) has been removed. A profile that still has its row keeps loading: the row publishes nothing and logs one warning, and can be deleted.
+This project is a modified fork distributed under the **MIT License**. Upstream authorship, notices
+and source history are retained in [LICENSE](LICENSE), [NOTICE](NOTICE), [docs/PROVENANCE.md](docs/PROVENANCE.md),
+`licenses/` and [docs/CHANGELOG.md](docs/CHANGELOG.md). Upstream documentation that still mentions
+`dsh-ops` is historical technical reference; for this fork the package, plugin row and CLI binary
+name is **`dsh-ops-compat`**.
 
-## Optional read-only OPS sidebar
+The plugin executes local file operations and optional shell commands with the permissions of the
+configured DSH profile. It is not a security boundary by itself. Review actions in preview cards,
+keep host sandboxing enabled, and do not install builds from untrusted sources. The software is
+provided under the MIT warranty disclaimer; use it at your own risk.
 
-Enable `tui.enabled` on the `dsh-ops` row in dsh-TUI and restart to add the OPS sidebar without stealing focus or executing tools. Without `tuiPanels`, only that optional row stays pending. See [Sidebar guide](docs/tui-panel.md). While focused, use `f` to filter, `n`/`p` for local pages and `a` to acknowledge all-session alerts; only bounded retained metadata is browsed, never fetched result pages.
-
-## Documentation
-
-- [Third-party preset integration API](docs/integration-api.md) · [External Native providers](docs/external-provider.md) · [Scoped diagnostics](docs/diagnostics.md)
-
-- [Usage](docs/usage.md) · [Troubleshooting](docs/troubleshooting.md) · [Component reference](docs/component-reference.md) · [Configuration reference](docs/configuration-reference.md) · [Presets](docs/presets.md)
-- [Windows runtime evidence](docs/windows-runtime-evidence.md): payload compatibility, Low integrity, MSYS startup and antivirus/approval diagnostics.
-- [Native PTC](docs/native-ptc.md) · [Manual validation](docs/manual-validation.md)
-- [Contributing](docs/CONTRIBUTING.md) · [Roadmap](docs/roadmap.md) · [Changelog](docs/CHANGELOG.md) · [Provenance](docs/PROVENANCE.md)
-- [CI troubleshooting](docs/ci-troubleshooting.md) · [CI 排错说明](docs/ci-troubleshooting.zh.md)
-
-## Windows Bash diagnostics
-
-Windows Bash diagnostics: `dsh-ops ladder` reports image and ancestor integrity
-labels separately from static MSYS hash compatibility. A Low-labelled executable
-can start a Low child even in full access, preventing writes to existing
-Medium/unlabeled files. Unreadable labels remain unknown. See
-[integrity inspection](docs/troubleshooting.md#windows-bash-integrity-labels).
-
-## License
-
-The current dsh-ops source is distributed under the **MIT License**; see [LICENSE](LICENSE). Versions before 0.3.2 bundled Apache-2.0-licensed FastCtx source; that source was removed together with the background component, and no FastCtx code or binary is part of the current distribution. FastCtx's license text and upstream notice are retained in `licenses/fastctx/`, and its historical attribution is preserved in [NOTICE](NOTICE).
-
-The separate Windows Bash payload package (the npm optional dependency `@dsh-ops/bash-win32-x64`) is distributed under its upstream components' licenses: Git for Windows includes GPL-2.0 and other licensed components, whose original licenses, notices and provenance records are kept with the payload. PowerShell stays host-managed and is distributed under Microsoft's MIT and third-party component licenses. The plugin's MIT license does not replace those licenses. See [PROVENANCE.md](docs/PROVENANCE.md).
-
-## Acknowledgements
-
-Versions before 0.3.2 bundled and distributed [yc-duan](https://github.com/yc-duan)'s Codex plugin FastCtx and used its source code to provide the Rust tool surface. FastCtx's source was removed with the background component; the current `native/` Rust core is original MIT-licensed dsh-ops code. FastCtx's license text and the notice that must be reproduced remain in `licenses/fastctx/` and [NOTICE](NOTICE) as attribution for those earlier versions:
-
-> This product includes FastCtx
-> (https://github.com/yc-duan/fastctx), Copyright (c) 2026 yc-duan,
-> used under the Apache License 2.0.
->
-> FastCtx is redistributed and/or modified here by the maintainer of
-> this distribution. Any such change is that maintainer's own work
-> and their sole responsibility. It is not endorsed by, not
-> supported by, and not attributable to the author of FastCtx, who
-> accepts no liability of any kind arising from this distribution or
-> from anything built on top of it.
-
-## Maintainers
-
-<table>
-  <tbody>
-    <tr>
-      <td align="center" width="150"><a href="https://github.com/T-Auto"><img src="https://github.com/T-Auto.png?size=160" width="96" height="96" alt="T-Auto"></a><br><a href="https://github.com/T-Auto"><b>T-Auto</b></a></td>
-      <td align="center" width="150"><a href="https://github.com/ccch1mneyyy"><img src="https://github.com/ccch1mneyyy.png?size=160" width="96" height="96" alt="ccch1mneyyy"></a><br><a href="https://github.com/ccch1mneyyy"><b>ccch1mneyyy</b></a></td>
-      <td align="center" width="150"><a href="https://github.com/Haoming9527"><img src="https://github.com/Haoming9527.png?size=160" width="96" height="96" alt="Haoming9527"></a><br><a href="https://github.com/Haoming9527"><b>Haoming9527</b></a></td>
-      <td align="center" width="150"><a href="https://github.com/Thatgfsj"><img src="https://github.com/Thatgfsj.png?size=160" width="96" height="96" alt="Thatgfsj"></a><br><a href="https://github.com/Thatgfsj"><b>Thatgfsj</b></a></td>
-    </tr>
-  </tbody>
-</table>
-
-*In no particular order*
-
----
-
-## Contributors
-
-[![Contributors](https://contrib.rocks/image?repo=T-Auto/dsh-ops)](https://github.com/T-Auto/dsh-ops)
-
-## Star trend
-
-[![Star trend chart](https://api.star-history.com/svg?repos=T-Auto/dsh-ops&type=Date)](https://star-history.com/#T-Auto/dsh-ops&Date)
+Questions and bug reports for this fork: [Alec6636/dsh-ops-compat issues](https://github.com/Alec6636/dsh-ops-compat/issues).

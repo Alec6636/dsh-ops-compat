@@ -160,11 +160,11 @@ function parseSummary(output) {
   // Parse the runner's skip lines; suite-local skip messages carry a different label.
   const skipped = [...new Set([...output.matchAll(/^--- (\S+) skipped(?: while DSH_OPS_REQUIRE_RUNTIME=1)?/gm)]
     .map(match => match[1].replace(/\.test\.mjs$/, '')))]
-  const green = /dsh-ops test: (\d+) suite\(s\) passed(?:, (\d+) skipped)?/.exec(output)
+  const green = /dsh-ops-compat test: (\d+) suite\(s\) passed(?:, (\d+) skipped)?/.exec(output)
   if (green !== null) {
     return { passed: Number(green[1]), failed: 0, skippedCount: green[2] === undefined ? 0 : Number(green[2]), skipped, reported: true }
   }
-  const red = /dsh-ops test: (\d+) of (\d+) suite\(s\) failed/.exec(output)
+  const red = /dsh-ops-compat test: (\d+) of (\d+) suite\(s\) failed/.exec(output)
   if (red !== null) {
     // Skips are not passes, so they come off the suite total.
     return { passed: Number(red[2]) - Number(red[1]) - skipped.length, failed: Number(red[1]), skippedCount: skipped.length, skipped, reported: true }

@@ -71,7 +71,7 @@ export async function acquireSharedFile(agent: Agent, api: SharedApi, config: Na
     if (runtimes.get(runtimeOwner) === owned) runtimes.delete(runtimeOwner)
     owned.runtime.cancel('Shared file source disposed')
     // dispose() is synchronous; explicitly handle asynchronous teardown rejection.
-    void owned.runtime.stop().catch(error => agent.ctx!.logger.warn(`dsh-ops: shared file stop failed: ${String(error)}`))
+    void owned.runtime.stop().catch(error => agent.ctx!.logger.warn(`dsh-ops-compat: shared file stop failed: ${String(error)}`))
   }
   if (!source) {
     const runtime = new NativeFileTools({ ctx: agent.ctx, config: normalized })

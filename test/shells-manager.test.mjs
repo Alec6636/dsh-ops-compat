@@ -6,7 +6,7 @@ import { pinnedBashExecutable } from '../lib/shells/pinned.js'
 import { assert, report, test, withTempDir, PACKAGE_ROOT } from './lib/harness.mjs'
 
 function seed(home, version, owned = true) {
-  const directory = path.join(home, 'dsh-ops/shells/bash', version)
+  const directory = path.join(home, 'dsh-ops-compat/shells/bash', version)
   fs.mkdirSync(path.join(directory, 'bin'), { recursive: true })
   fs.writeFileSync(path.join(directory, 'bin/bash.exe'), 'fixture')
   if (owned) fs.writeFileSync(path.join(directory, '.provisioned.json'), JSON.stringify({ schemaVersion: 1, name: 'bash', version, sha256: 'a'.repeat(64) }))
@@ -16,7 +16,7 @@ function seed(home, version, owned = true) {
 await test('managed removal previews, honors dry-run, and deletes only receipt-marked Bash versions', async () => {
   await withTempDir('manager-remove', home => {
     const owned = seed(home, '1.0'), other = seed(home, 'unowned', false)
-    const pwsh = path.join(home, 'dsh-ops/shells/pwsh/keep.txt')
+    const pwsh = path.join(home, 'dsh-ops-compat/shells/pwsh/keep.txt')
     fs.mkdirSync(path.dirname(pwsh), { recursive: true }); fs.writeFileSync(pwsh, 'keep')
     const env = { DSH_HOME: home }
     assert.equal(removeManagedBash({ env }).action, 'preview'); assert.equal(fs.existsSync(owned), true)
@@ -40,7 +40,7 @@ await test('a linked managed ancestor is refused before any removal', async () =
 
 await test('cache cleanup is preview-only until all hosts are explicitly stopped', async () => {
   await withTempDir('manager-cache-clean', home => {
-    const cache = path.join(home, 'dsh-ops/bash-ipc')
+    const cache = path.join(home, 'dsh-ops-compat/bash-ipc')
     const names = ['a', 'b', 'c'].map(value => value.repeat(24))
     for (const [index, name] of names.entries()) {
       const dir = path.join(cache, name)

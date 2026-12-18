@@ -188,7 +188,7 @@ export function spawnPlan(entry, args = []) {
 /**
  * Is this environment about to break the candidate for a reason that has nothing to
  * do with the plugin? A PowerShell 7 install's own module directory ahead of the
- * in-box Windows PowerShell one makes `Get-Acl` unresolvable inside dsh-ops'
+ * in-box Windows PowerShell one makes `Get-Acl` unresolvable inside dsh-ops-compat'
  * workspace bootstrap: 5.1 auto-loads `Microsoft.PowerShell.Security`, hits that
  * Core-only manifest, its `Security.types.ps1xml` re-registers `ObjectSecurity`
  * members 5.1 already defines, the import fails, and every `pwsh` / `bash` /

@@ -143,7 +143,7 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
   let file: string
   try { file = resolveWorker(config) } catch (error) {
     if (config.required) throw error
-    root.logger.warn(`dsh-ops: ${String(error)}`)
+    root.logger.warn(`dsh-ops-compat: ${String(error)}`)
     return { servable: () => undefined, isPtc: async () => false, declared: () => [] }
   }
   mountWorkspacePreparation(root)
@@ -192,7 +192,7 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
     // Degrading to the bundled catalog keeps PTC usable and records the cause once
     // per mount; only the user document can degrade — a broken package still throws.
     const toolIndex = catalog ? loadToolIndex({ userFile: config.toolIndexFile,
-      onUserError: reason => ctx.logger.warn('dsh-ops: user tool catalog ignored (' + reason + '); using the bundled catalog') }) : undefined
+      onUserError: reason => ctx.logger.warn('dsh-ops-compat: user tool catalog ignored (' + reason + '); using the bundled catalog') }) : undefined
     // Keep bundled IDs reserved at parse time, but never advertise or re-mount
     // a binding that is already resident, including a user alias for it.
     const extra = (item: IndexedTool) => item.kind === 'host' || !resident.has(item.executor as ApiName)
@@ -573,7 +573,7 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
                 if (rendered.length > 0) lesson = rendered
               } catch (error) {
                 // A delivery failure is an optimisation loss, never a turn failure.
-                ctx.logger.warn('dsh-ops: batching lesson rendering failed: ' + String(error))
+                ctx.logger.warn('dsh-ops-compat: batching lesson rendering failed: ' + String(error))
               }
             }
             if (lesson === undefined && queuedNotices.length === 0) return decision
@@ -626,13 +626,13 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
                 // Observation only: one line, no context, no new dependency.
                 if (gate.telemetry === true) {
                   const counts = shapeLatch.stats(agent)
-                  ctx.logger.info('dsh-ops batching: turn=' + notice.turn + ' category=' + notice.category
+ctx.logger.info('dsh-ops-compat batching: turn=' + notice.turn + ' category=' + notice.category
                     + ' plan=' + counts.plan + ' bypass=' + counts.bypass + ' shape=' + counts.shape + ' total=' + counts.total)
                 }
               }
             } catch (error) {
               // A delivery failure is an optimisation loss, never a tool failure.
-              ctx.logger.warn('dsh-ops: batching notice queueing failed: ' + String(error))
+              ctx.logger.warn('dsh-ops-compat: batching notice queueing failed: ' + String(error))
             }
             return decision
           }))
@@ -675,7 +675,7 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
             ...(entry.index ?? []).filter(item => item.kind === 'host' && entry.selectedIndex.has(item.id))
               .map(item => item.executor),
           ], message => ctx.logger.warn(message), hidden => ctx.logger.info(
-            'dsh-ops: surface lock hides ' + hidden.length + ' profile tool(s): ' + hidden.join(', ')), () => lockProfile)
+            'dsh-ops-compat: surface lock hides ' + hidden.length + ' profile tool(s): ' + hidden.join(', ')), () => lockProfile)
           entry.disposers.push(() => entry.surface?.dispose())
         }
         // The full tier is loader-less (#979 §2); the legacy tiers keep the loader gate.
@@ -685,7 +685,7 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
         // Do not await ready here: this is its own rejection path. Preserve the
         // original failure for agent/created while observing teardown failures.
         try { if (entries.get(agent) === entry) await detach(agent) }
-        catch { ctx.logger.warn('dsh-ops: PTC attachment cleanup failed') }
+        catch { ctx.logger.warn('dsh-ops-compat: PTC attachment cleanup failed') }
         throw error
       })
       return entry.ready
@@ -704,11 +704,11 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
       if (errors.length) throw new AggregateError(errors, 'PTC detach failed')
     }
     const refresh = (): void => {
-      for (const [agent] of entries) if (!owns(agent)) void detach(agent).catch(error => ctx.logger.warn(`dsh-ops: ${String(error)}`))
+      for (const [agent] of entries) if (!owns(agent)) void detach(agent).catch(error => ctx.logger.warn(`dsh-ops-compat: ${String(error)}`))
       for (const agent of ctx.get('agents')?.list() ?? []) if (owns(agent)) void attach(agent).catch(error => {
         const category = error instanceof Error && error.message === 'Conflicting shared file runtime configuration'
           ? 'shared file configuration conflict' : 'publication initialization failed'
-        ctx.logger.warn(`dsh-ops: background PTC attachment failed: ${category}`)
+        ctx.logger.warn(`dsh-ops-compat: background PTC attachment failed: ${category}`)
       })
     }
     // Listen from the start: the ownership join below awaits, and an Agent created
@@ -731,7 +731,7 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
       await attach(agent).catch(error => {
         const category = error instanceof Error && error.message === 'Conflicting shared file runtime configuration'
           ? 'shared file configuration conflict' : 'publication initialization failed'
-        ctx.logger.warn(`dsh-ops: background PTC attachment failed: ${category}`)
+        ctx.logger.warn(`dsh-ops-compat: background PTC attachment failed: ${category}`)
       })
     }
     ctx.on('system-prompt/assemble', async (_assembly, context, next) => {
@@ -825,11 +825,11 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
         }
       }
     })
-    if (gate.watch) ctx.effect(() => gate.watch!(refresh), 'dsh-ops: PTC consumer observer')
+    if (gate.watch) ctx.effect(() => gate.watch!(refresh), 'dsh-ops-compat: PTC consumer observer')
     // Reapply the relevant restriction when late tools register.
     if (catalog || baseline) ctx.effect(() => ctx.on('tools/change', () => {
       for (const [, entry] of entries) entry.surface?.refresh()
-    }), 'dsh-ops: surface lock registry watch')
+    }), 'dsh-ops-compat: surface lock registry watch')
     const renderGuidance = (agent: Agent, stepOrSet?: ToolStepOrSet): string => {
       const entry = entries.get(agent)
       if (gate.guidance === false || !entry || !owns(agent)) return ''
@@ -862,14 +862,14 @@ export function mountPtc(root: Context, rawConfig: unknown, gate: PtcGate = { al
       const directory = callable.has(publicToolName('load_sdk')) ? renderSdkDirectory(allowedApis(agent), callable) : ''
       return guidance + (directory ? '\n\n' + directory : '')
     }
-    ctx.effect(() => prompt.section({ name: ownership!.sectionName(PTC_SECTION), order: 3252, interpolate: false, text: '' }), 'dsh-ops: progressive PTC guidance')
+    ctx.effect(() => prompt.section({ name: ownership!.sectionName(PTC_SECTION), order: 3252, interpolate: false, text: '' }), 'dsh-ops-compat: progressive PTC guidance')
     ctx.effect(() => async () => {
       stopped = true
       const results = await Promise.allSettled([...entries.keys()].map(detach))
       const errors: unknown[] = results.flatMap(result => result.status === 'rejected' ? [result.reason] : [])
       try { ownership?.dispose() } catch (error) { errors.push(error) }
       if (errors.length) throw new AggregateError(errors, 'PTC lifecycle cleanup failed')
-    }, 'dsh-ops: PTC lifecycle')
+    }, 'dsh-ops-compat: PTC lifecycle')
     await Promise.all((ctx.get('agents')?.list() ?? []).map(attach))
   })
   return {

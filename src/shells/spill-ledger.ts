@@ -319,7 +319,7 @@ export class SpillLedger {
     if (this.reported) return
     this.reported = true
     try {
-      this.report?.(`dsh-ops: spill ledger cannot be written (${reason}); retaining entries in memory for this process only`)
+      this.report?.(`dsh-ops-compat: spill ledger cannot be written (${reason}); retaining entries in memory for this process only`)
     } catch { /* a hostile reporter must not fail the command */ }
   }
 

@@ -265,13 +265,13 @@ async function applyDefaultPreset(live: LiveRegistration, options: RegistrationO
   const { ctx, registry } = live
   if (ctx === undefined || registry === undefined) {
     return { status: 'unavailable',
-      message: 'the OPS (PTC) preset is not registered right now (the dsh-ops row is disabled or still starting), so the default preset was not changed' }
+      message: 'the OPS (PTC) preset is not registered right now (the dsh-ops-compat row is disabled or still starting), so the default preset was not changed' }
   }
   const before = currentDefault(registry)
   if (before === PRESET_ID) return { status: 'no-update', message: 'new sessions already default to OPS (PTC)', defaultPreset: before }
   const failure = await writeSelectedDefault(ctx, PRESET_ID)
   if (failure !== undefined) {
-    warn(options, ctx, `dsh-ops: ${failure}.`)
+    warn(options, ctx, `dsh-ops-compat: ${failure}.`)
     return { status: 'failed', message: failure }
   }
   const after = currentDefault(registry)
@@ -289,9 +289,9 @@ async function applyDefaultPreset(live: LiveRegistration, options: RegistrationO
 function releaseRegistration(ctx: Context, slot: Slot, options: RegistrationOptions): void {
   try {
     const released = slot.release?.()
-    if (released !== undefined) released.catch(error => warn(options, ctx, `dsh-ops: cannot release the ops-ptc preset: ${errorText(error)}`))
+    if (released !== undefined) released.catch(error => warn(options, ctx, `dsh-ops-compat: cannot release the ops-ptc preset: ${errorText(error)}`))
   } catch (error) {
-    warn(options, ctx, `dsh-ops: cannot release the ops-ptc preset: ${errorText(error)}`)
+    warn(options, ctx, `dsh-ops-compat: cannot release the ops-ptc preset: ${errorText(error)}`)
   }
 }
 
@@ -328,15 +328,15 @@ async function restoreLeftoverDefault(served: LiveRegistration, options: Registr
   if (currentDefault(registry) !== PRESET_ID) return
   const fallback = hostDefaultOf(registry)
   if (fallback === undefined) {
-    warn(options, ctx, 'dsh-ops: the profile still names the removed ops-ptc preset as its default; choose another default on the host settings page.')
+    warn(options, ctx, 'dsh-ops-compat: the profile still names the removed ops-ptc preset as its default; choose another default on the host settings page.')
     return
   }
   const failure = await writeSelectedDefault(ctx, fallback, served.settings)
   if (failure !== undefined) {
-    warn(options, ctx, `dsh-ops: ${failure}; the profile still names the removed ops-ptc preset, so new sessions may fail to compose until another default is chosen.`)
+    warn(options, ctx, `dsh-ops-compat: ${failure}; the profile still names the removed ops-ptc preset, so new sessions may fail to compose until another default is chosen.`)
     return
   }
-  warn(options, ctx, `dsh-ops: restored the default agent preset to ${fallback}, because the ops-ptc preset was removed with this row.`)
+  warn(options, ctx, `dsh-ops-compat: restored the default agent preset to ${fallback}, because the ops-ptc preset was removed with this row.`)
 }
 
 /**
@@ -575,17 +575,17 @@ export async function readOpsPtcDefinition(options: RegistrationOptions, root: C
   try {
     const load = options.load ?? await hostLoader(options)
     if (load === undefined) {
-      warn(options, root, `dsh-ops: cannot resolve ${APP_BOOT} from this plugin or the running host; the ops-ptc preset stays unavailable.`)
+      warn(options, root, `dsh-ops-compat: cannot resolve ${APP_BOOT} from this plugin or the running host; the ops-ptc preset stays unavailable.`)
       return undefined
     }
     const definition = definitionFromPatches(load(BIN_NAME, options.file ?? FRAGMENT_FILE))
     if (definition === undefined) {
-      warn(options, root, `dsh-ops: preset fragment ${options.file ?? FRAGMENT_FILE} declares no ops-ptc preset; the preset stays unavailable.`)
+      warn(options, root, `dsh-ops-compat: preset fragment ${options.file ?? FRAGMENT_FILE} declares no ops-ptc preset; the preset stays unavailable.`)
       return undefined
     }
     return definition
   } catch (error) {
-    warn(options, root, `dsh-ops: cannot read the ops-ptc preset fragment: ${errorText(error)}; the preset stays unavailable.`)
+    warn(options, root, `dsh-ops-compat: cannot read the ops-ptc preset fragment: ${errorText(error)}; the preset stays unavailable.`)
     return undefined
   }
 }
@@ -623,16 +623,16 @@ export function registerOpsPtcPreset(root: Context, options: RegistrationOptions
       slot.disposed = true
       if (live.ctx === ctx) { live.ctx = undefined; live.registry = undefined }
       releaseRegistration(ctx, slot, options)
-    }, 'dsh-ops: ops-ptc preset')
+    }, 'dsh-ops-compat: ops-ptc preset')
     void activate(ctx, registry, slot, options, live, served, contribution).catch(error => {
-      warn(options, ctx, `dsh-ops: cannot register the ops-ptc agent preset: ${errorText(error)}; the preset stays unavailable.`)
+      warn(options, ctx, `dsh-ops-compat: cannot register the ops-ptc agent preset: ${errorText(error)}; the preset stays unavailable.`)
     })
   })
   // The lease below is the row's own lifetime: the Loader reuses a row's fiber
   // across a config remount, so a remount never fires it. It fires when the row
   // is disabled or unloaded — the one moment the profile can be left naming a
   // preset that no longer exists (#928).
-  root.effect(() => () => { void restoreLeftoverDefault(served, options) }, 'dsh-ops: ops-ptc preset default lease')
+  root.effect(() => () => { void restoreLeftoverDefault(served, options) }, 'dsh-ops-compat: ops-ptc preset default lease')
   return { applyDefault: () => applyDefaultPreset(live, options) }
 }
 
@@ -729,13 +729,13 @@ async function activate(ctx: Context, registry: PresetRegistry, slot: Slot, opti
       : undefined,
   )
   if (candidates !== undefined && !kept.some(plugin => plugin.id === 'agent-instructions')) {
-    warn(options, ctx, 'dsh-ops: the ops-ptc preset declares no agent-instructions row, so instructionFileCandidates had no row to apply to.')
+    warn(options, ctx, 'dsh-ops-compat: the ops-ptc preset declares no agent-instructions row, so instructionFileCandidates had no row to apply to.')
   }
   if (contribution.personaSuffix !== undefined && !kept.some(plugin => plugin.id === 'persona')) {
-    warn(options, ctx, 'dsh-ops: the ops-ptc preset declares no persona row, so personaSuffix had no row to apply to.')
+    warn(options, ctx, 'dsh-ops-compat: the ops-ptc preset declares no persona row, so personaSuffix had no row to apply to.')
   }
   if (compactionRequested && !hasCompactionBasicRow(kept)) {
-    warn(options, ctx, 'dsh-ops: the ops-ptc preset declares no compaction-basic row, so compaction overrides had no row to apply to.')
+    warn(options, ctx, 'dsh-ops-compat: the ops-ptc preset declares no compaction-basic row, so compaction overrides had no row to apply to.')
   }
   // A failed registration leaves the default preset exactly as it was: this row
   // never points new sessions at a preset it could not register.
