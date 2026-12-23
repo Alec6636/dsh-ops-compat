@@ -11,7 +11,7 @@
  *
  * @module dsh-ops/settings/wizard-parse
  */
-import { isCatalogText, isIndexedToolId, isHostToolName } from '../ptc/tool-index.js'
+import { isCatalogText, isIndexedToolId, isHostToolName, MAX_CATALOG_ENTRIES } from '../ptc/tool-index.js'
 
 /** One entry the wizard may write, already reduced to the four allowed keys. */
 export type ProposedTool =
@@ -23,7 +23,6 @@ export type WizardParse =
   | { ok: true; tools: ProposedTool[]; discarded: { id: string; reason: string }[] }
   | { ok: false; reason: string }
 
-const MAX_ENTRIES = 256
 const NAME_LIMIT = 80
 const DESCRIPTION_LIMIT = 96
 
@@ -95,8 +94,8 @@ export function parseWizardAnswer(text: string, executors: readonly string[]): W
     // The catalog is capped, but the ledger still has to explain every proposal that
     // does not become an entry: a silent break would leave the operator believing a
     // refusal-free answer was fully written.
-    if (accepted.length >= MAX_ENTRIES) {
-      discarded.push({ id, reason: 'the catalog holds at most ' + MAX_ENTRIES + ' entries; this one was not added' })
+    if (accepted.length >= MAX_CATALOG_ENTRIES) {
+      discarded.push({ id, reason: 'the catalog holds at most ' + MAX_CATALOG_ENTRIES + ' entries; this one was not added' })
       continue
     }
     const refuse = (why: string): void => { discarded.push({ id, reason: why }) }

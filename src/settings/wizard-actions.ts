@@ -21,7 +21,7 @@ import { verifyBindings } from './maintenance-verify.js'
 import { parseMaintenance, type MaintenanceRequest, type MaintenanceReport } from './maintenance-contract.js'
 import type { Context } from '../adapter/dsh/types.js'
 import { isMissingToolReader, toolCatalog } from '../adapter/dsh/tools-compat.js'
-import { CATALOG_EXECUTORS, catalogEventPath, DEFAULT_CATALOG_FILE, loadToolIndex, MAX_FILE_BYTES, parseToolIndex } from '../ptc/tool-index.js'
+import { CATALOG_EXECUTORS, catalogEventPath, DEFAULT_CATALOG_FILE, loadToolIndex, MAX_CATALOG_ENTRIES, MAX_FILE_BYTES, parseToolIndex } from '../ptc/tool-index.js'
 import { dshHome } from '../paths.js'
 import { resolveModeConfig } from '../presets/config.js'
 import { effectiveMode, resolveMergedConfig } from './merged.js'
@@ -380,7 +380,7 @@ export class WizardActions {
     const used = new Set([...current.reservedIds, ...entries.map(entry => entry.id)])
     const batch = nextBatch(pending.filter(tool => !request.retry || request.retry.includes(tool.name))).flat()
     const existing = new Map(entries.filter(item => item.kind === 'host').map(item => [item.executor, item]))
-    if (entries.length + batch.filter(t => !existing.has(t.name)).length > 256) throw new Error('This batch would exceed the 256-entry catalog limit.')
+    if (entries.length + batch.filter(t => !existing.has(t.name)).length > MAX_CATALOG_ENTRIES) throw new Error('This batch would exceed the ' + MAX_CATALOG_ENTRIES + '-entry catalog limit.')
     const report: MaintenanceReport = { success: [], failed: [], unverified: [], remaining: pending.length - batch.length, saved: false }
     const hosts = new Set(batch.map(tool => tool.name))
     const retry = new Set(request.retry)

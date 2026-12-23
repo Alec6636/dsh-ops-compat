@@ -5,6 +5,11 @@ All notable changes to this package are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 this package adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.2] — 2026-12-23
+
+- Raise the tool catalog ceiling from 256 to 1024 entries and the catalog file/model-response limit from 256 KiB to 1 MiB consistently across the reader, merge planner, wizard parser and AI maintenance, so a 263-tool single-source batch can be saved.
+- 将工具目录上限从 256 条提高到 1024 条，目录文件和模型响应的大小上限从 256 KiB 提高到 1 MiB，并在读取、合并规划、向导解析和 AI 工具整理中统一使用，使 263 个工具这样的单来源批次可以保存。
+
 ## [0.7.1] — 2026-12-18
 
 - Remove the inherited upstream brand from user-facing surfaces: plugin metadata and detail pages, settings and status messages, CLI help, and bundled component labels now identify the package consistently as `dsh-ops-compat`. Internal compatibility keys and upstream history are retained only where required for loading, migration or attribution.

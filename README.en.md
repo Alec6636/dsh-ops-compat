@@ -14,7 +14,7 @@
   <a href="https://opensource.org/licenses/MIT"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 
-> **A community compatibility fork of [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops), currently at `0.7.1`.**
+> **A community compatibility fork of [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops), currently at `0.7.2`.**
 >
 > `dsh-ops-compat` is an independent project, not affiliated with or endorsed by the upstream
 > maintainers. It is published under a different package name and can be installed alongside the

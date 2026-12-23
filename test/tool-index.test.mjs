@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { assert, test, report, withTempDir } from './lib/harness.mjs'
-import { parseToolIndex, searchToolIndex, loadToolIndex } from '../lib/ptc/tool-index.js'
+import { MAX_CATALOG_ENTRIES, MAX_FILE_BYTES, parseToolIndex, readIndexText, searchToolIndex, loadToolIndex } from '../lib/ptc/tool-index.js'
 
 await test('OPS index rejects unknown executors, duplicate ids and oversized metadata', () => {
   const entry = { id: 'alpha', name: 'Alpha', description: 'Find files', executor: 'glob' }
@@ -84,6 +84,22 @@ await test('OPS index enforces the exact name and description caps', () => {
   assert.equal(parseToolIndex({ version: 1, tools: [{ ...entry, description: 'x'.repeat(96) }] }, 'fixture')[0].description.length, 96)
   assert.throws(() => parseToolIndex({ version: 1, tools: [{ ...entry, description: 'x'.repeat(97) }] }, 'fixture'), /description must be one line/u)
 })
+
+await test('catalog entries and files honor the raised boundaries', () => withTempDir('tool-index-limits', async home => {
+  const tool = index => ({ id: 'tool.' + index, name: 'Tool ' + index, description: 'Catalog entry ' + index, executor: 'glob' })
+  const tools = Array.from({ length: MAX_CATALOG_ENTRIES }, (_, index) => tool(index))
+  assert.equal(MAX_CATALOG_ENTRIES, 1024)
+  assert.equal(MAX_FILE_BYTES, 1024 * 1024)
+  assert.equal(parseToolIndex({ version: 1, tools }, 'fixture').length, MAX_CATALOG_ENTRIES)
+  assert.equal(parseToolIndex({ version: 1, tools: tools.slice(0, 263) }, 'fixture').length, 263)
+  assert.throws(() => parseToolIndex({ version: 1, tools: [...tools, tool(MAX_CATALOG_ENTRIES)] }, 'fixture'),
+    /exceeds the 1024-entry limit/u)
+  const file = path.join(home, 'catalog.json')
+  fs.writeFileSync(file, ' '.repeat(MAX_FILE_BYTES))
+  assert.equal(readIndexText(file, 'fixture').length, MAX_FILE_BYTES)
+  fs.writeFileSync(file, ' '.repeat(MAX_FILE_BYTES + 1))
+  assert.throws(() => readIndexText(file, 'fixture'), /no larger than 1024 KiB/u)
+}))
 
 await test('OPS index rejects separators, format characters and bidi overrides', () => {
   const entry = { id: 'alpha', name: 'Alpha', description: 'Find files', executor: 'glob' }

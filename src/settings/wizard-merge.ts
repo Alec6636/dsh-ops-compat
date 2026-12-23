@@ -51,7 +51,7 @@ export function planCatalog(previous: string | undefined, proposals: readonly Pr
   const render = (tools: readonly ProposedTool[]): string => {
     const text = catalogDocument(tools, raw)
     parseToolIndex(JSON.parse(text), 'wizard catalog', 'user')
-    if (Buffer.byteLength(text) > MAX_FILE_BYTES) throw new Error('the merged catalog exceeds 256 KiB')
+    if (Buffer.byteLength(text) > MAX_FILE_BYTES) throw new Error('the merged catalog exceeds ' + MAX_FILE_BYTES / 1024 + ' KiB')
     return text
   }
   const merged = previous !== undefined && !added.length ? previous : render([...raw.tools, ...added])

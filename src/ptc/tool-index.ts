@@ -42,7 +42,9 @@ export interface IndexedTool { id: string; name: string; description: string; ex
   /** Where the entry came from; the renderer validates user entries before it prints them. */
   source: IndexedToolSource }
 export interface ToolIndex { entries: readonly IndexedTool[]; sourceCount: number }
-export const MAX_FILE_BYTES = 256 * 1024
+/** One catalog's byte and entry ceilings, shared by reading, merging, and the wizard. */
+export const MAX_FILE_BYTES = 1024 * 1024
+export const MAX_CATALOG_ENTRIES = 1024
 export const DEFAULT_CATALOG_FILE = 'ops-tools.user.json'
 
 /** Compare catalog notifications across macOS /var aliases and Windows short paths.
@@ -64,7 +66,6 @@ declare module '@deepseek-ai/cordis' {
     'dsh-ops/catalog-saved'(absolute: string): void
   }
 }
-const MAX_ENTRIES = 256
 const EXECUTORS = new Set<string>([...FILE_TOOLS, ...PTC_TOOLS])
 
 /** Every executor a catalog entry may name, in the order the registry declares them. */
@@ -149,7 +150,7 @@ export function parseToolIndex(value: unknown, label: string, origin: IndexedToo
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(label + ' must contain a JSON object')
   const raw = value as Record<string, unknown>
   if ((raw.version !== 1 && raw.version !== 2) || !Array.isArray(raw.tools)) throw new Error(label + ' must use version 1 or 2 and a tools array')
-  if (raw.tools.length > MAX_ENTRIES) throw new Error(label + ' exceeds the 256-entry limit')
+  if (raw.tools.length > MAX_CATALOG_ENTRIES) throw new Error(label + ' exceeds the ' + MAX_CATALOG_ENTRIES + '-entry limit')
   const ids = new Set<string>()
   return raw.tools.map((item, index) => {
     if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(label + ' tools[' + index + '] must be an object')
@@ -183,7 +184,7 @@ export function parseToolIndex(value: unknown, label: string, origin: IndexedToo
 export function readIndexText(file: string, label: string, root?: string): string {
   const link = fs.lstatSync(file)
   if (link.isSymbolicLink()) throw new Error(label + ' must not be a symbolic link')
-  if (!link.isFile() || link.size > MAX_FILE_BYTES) throw new Error(label + ' must be a regular JSON file no larger than 256 KiB')
+  if (!link.isFile() || link.size > MAX_FILE_BYTES) throw new Error(label + ' must be a regular JSON file no larger than ' + MAX_FILE_BYTES / 1024 + ' KiB')
   const realFile = fs.realpathSync.native(file)
   if (root !== undefined) {
     const realRoot = fs.realpathSync.native(root)

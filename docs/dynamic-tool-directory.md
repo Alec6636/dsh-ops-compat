@@ -217,7 +217,7 @@ Open **Legacy catalog wizard** to list models. Only **Generate catalog** calls a
   appends additions and preserves custom names, descriptions, IDs and aliases. It rejects proposals that reassign
   an ID, shadow a bundled ID or name a host target outside the offered list. To adopt the proposed list, check the
   confirmation box and click **Back up and replace**. The wizard verifies a sibling `.bak-wizard-<UUID>` backup
-  before replacing the file. Invalid originals, failed backups and merges over 256 entries or 256 KiB leave it intact.
+  before replacing the file. Invalid originals, failed backups and merges over 1024 entries or 1 MiB leave it intact.
 - **When changes take effect.** Once verification and configuration succeed, active `ops-ptc` sessions using the
   file refresh search and tool info immediately. The next step shows the new directory. Selections survive only
   when ID, kind and target still match. The same permissions and next-step activation rule still apply.

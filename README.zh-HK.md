@@ -14,7 +14,7 @@
   <a href="https://opensource.org/licenses/MIT"><img alt="MIT 授權" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
 </p>
 
-> **本專案是 [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops) 的社群相容分支，目前版本為 `0.7.1`。**
+> **本專案是 [T-Auto/dsh-ops](https://github.com/T-Auto/dsh-ops) 的社群相容分支，目前版本為 `0.7.2`。**
 >
 > `dsh-ops-compat` 是獨立專案，與上游維護者沒有從屬關係，亦未獲其背書。它使用另一個 npm 套件名稱
 > 發佈，可與上游外掛同時安裝。本分支沿用同一核心，加入宿主版本相容、原創套件品牌識別、

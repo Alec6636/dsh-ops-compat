@@ -3,7 +3,7 @@
   "manifestVersion": "0.15",
   "id": "dsh-ops-compat.native",
   "name": "dsh-ops-compat",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "license": "MIT",
   "facets": {
     "host": {

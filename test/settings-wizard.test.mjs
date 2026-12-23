@@ -4,7 +4,7 @@ import path from 'node:path'
 import { assert, test, report, withTempDir } from './lib/harness.mjs'
 import { RUNTIME_DESCRIPTORS } from '../lib/settings/runtime-contract.js'
 import { WizardActions } from '../lib/settings/wizard-actions.js'
-import { parseToolIndex } from '../lib/ptc/tool-index.js'
+import { MAX_CATALOG_ENTRIES, MAX_FILE_BYTES, parseToolIndex } from '../lib/ptc/tool-index.js'
 
 const catalog = JSON.stringify({ version: 2, tools: [
   { id: 'web', name: 'Web tools', description: 'Fetch and search web pages.', kind: 'host', target: 'webctl_tools' },
@@ -414,9 +414,9 @@ await test('v1 executor aliases survive a v2 merge, while invalid, shadowing or 
   assert.equal((await wizard.apply({ id: first.preview.id, mode: 'merge' })).status, 'written')
   assert.deepEqual(actual(home), [alias, entry('fresh')])
   assert.equal(JSON.parse(fs.readFileSync(file)).version, 2)
-  const full = Array.from({ length: 256 }, (_, i) => entry('keep.' + i))
-  for (const data of ['{', ' '.repeat(262145), JSON.stringify({ version: 2, tools: [entry('stat')] }),
-    JSON.stringify({ version: 2, tools: full }), JSON.stringify({ version: 2, tools: [alias], extra: 'x'.repeat(262000) })]) {
+  const full = Array.from({ length: MAX_CATALOG_ENTRIES }, (_, i) => entry('keep.' + i))
+  for (const data of ['{', ' '.repeat(MAX_FILE_BYTES + 1), JSON.stringify({ version: 2, tools: [entry('stat')] }),
+    JSON.stringify({ version: 2, tools: full }), JSON.stringify({ version: 2, tools: [alias], extra: 'x'.repeat(MAX_FILE_BYTES) })]) {
     fs.writeFileSync(file, data)
     assert.equal((await wizard.run(route)).status, 'failed')
     assert.equal(fs.readFileSync(file, 'utf8'), data)
@@ -557,5 +557,40 @@ await test('whole plugin batches, manual sends, and changed definitions', () => 
   assert.equal(updated.description, 'Round 4')
   assert.deepEqual(wizard.maintenanceTarget().pending, [])
   assert.deepEqual(sent, [45, 12, 54, 1])
+}))
+
+await test('maintenance accepts a single 263-tool source now covered by the raised catalog cap', () => withTempDir('maintenance-263', async home => {
+  const defs = Array.from({ length: 263 }, (_, i) => ({
+    pluginName: 'rea', name: `rea_action_${i}`, description: `Read ${i}.`, parameters: { type: 'object' },
+  }))
+  let submitted = 0
+  const llm = model([])
+  llm.stream = options => {
+    const items = JSON.parse(options.messages[0].content[0].text.split('\n').at(-1))
+    assert.equal(items.length, 263)
+    submitted = items.length
+    return proposal(items.map(({ index }) => ({ index, name: 'Tool ' + index, description: 'Reads value ' + index })))
+  }
+  const wizard = host(home, { llm: () => llm, tools: () => ({ definitions: () => defs }) })
+  const { revision, batchSize } = wizard.maintenanceTarget()
+  assert.equal(batchSize, 263)
+  const answer = await wizard.maintain({ route, revision, draft: 'Describe tools' }, new AbortController().signal)
+  assert.equal(answer.saved, true, answer.problem)
+  assert.equal(answer.failed.length, 0)
+  assert.equal(submitted, 263)
+  assert.equal(actual(home).length, 263)
+  assert.equal(parseToolIndex(JSON.parse(fs.readFileSync(catalogFile(home), 'utf8')), 'saved catalog', 'user').length, 263)
+}))
+
+await test('maintenance rejects the next addition at the shared entry ceiling without calling a model', () => withTempDir('maintenance-ceiling', async home => {
+  seed(home, Array.from({ length: MAX_CATALOG_ENTRIES }, (_, i) => entry('keep.' + i)))
+  const before = fs.readFileSync(catalogFile(home), 'utf8')
+  const llm = model(proposal([label]))
+  const wizard = host(home, { llm: () => llm, tools: () => tools('fresh') })
+  const { revision } = wizard.maintenanceTarget()
+  await assert.rejects(wizard.maintain({ route, revision, draft: 'Describe tools' }, new AbortController().signal),
+    /exceed the 1024-entry catalog limit/u)
+  assert.equal(llm.calls.length, 0)
+  assert.equal(fs.readFileSync(catalogFile(home), 'utf8'), before)
 }))
 report('settings-wizard')

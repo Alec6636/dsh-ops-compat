@@ -122,7 +122,7 @@ the same shape:
 - The first violation rejects the whole document — unknown field, duplicate id, unimplemented
   executor, reserved host target, oversized metadata. For a user file the `ops-ptc` mount logs the
   reason and serves the bundled catalog alone; a broken bundled catalog still fails initialization.
-  Limits and path rules are unchanged: 256 KiB, 256 entries, a regular non-symlink file inside the
+  Limits and path rules: 1 MiB, 1024 entries, a regular non-symlink file inside the
   DSH home, and user ids that cannot shadow bundled ids.
 
 ### Batch-call guidance (`batchingGuidance`)
